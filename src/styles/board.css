@@ -1,0 +1,786 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Vision board ---------- */
+
+/* Three modes in the header: the day, focus, and the board. The segmented
+   look comes from the switch near the top of this file. */
+
+/* ---------- vision board 2026-12-13 ---------- */
+
+/* The board takes the whole page under the header, so the greeting, the small
+   cards and the phone dock step aside. Nothing is removed, only hidden. */
+/* The board is the page: the greeting, the small cards, the account card, the
+   install hint and the phone dock step aside. Nothing is removed, only hidden. */
+.app[data-view='board'] .masthead__main,
+.app[data-view='board'] .dateline,
+.app[data-view='board'] .surface-strip,
+.app[data-view='board'] .skip-link,
+.app[data-view='board'] .sync-tab,
+.app[data-view='board'] .sync--open,
+.app[data-view='board'] .install-card,
+.app[data-view='board'] .offline-line,
+.app[data-view='board'] .foot,
+.app[data-view='board'] .dock {
+  display: none;
+}
+/* The board fills what the header leaves. The dock's bottom room is not needed
+   here, because the dock is hidden. */
+.app[data-view='board'] .shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: 0;
+}
+
+.app[data-view='board'] .layout,
+.layout--board {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 8px;
+}
+/* A section in a column does not always stretch in every engine, so the board
+   asks for the full width itself. */
+.layout--board > .board {
+  width: 100%;
+}
+
+.board {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  height: auto;
+}
+
+.board__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board__group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.board__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.board__tool:hover {
+  background: var(--paper-3);
+}
+
+.board__zoom {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.board__zoom--text {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.board__notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+/* The table the board lies on. The paper and its dot grid belong to the board
+   itself (`.board__world`), so the board has a visible edge when the view is
+   zoomed in and a part of the table shows around it. */
+.board__stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background-color: var(--paper-3);
+  touch-action: none;
+  overscroll-behavior: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.board__stage:active {
+  cursor: grabbing;
+}
+/* While the space key is held and the view is zoomed in, the pointer becomes a
+   hand over the whole surface, things included, so the pan is seen before the
+   drag starts. */
+.board__stage[data-pan='true'],
+.board__stage[data-pan='true'] .board__item {
+  cursor: grab;
+}
+
+.board__stage[data-pan='true']:active,
+.board__stage[data-pan='true']:active .board__item {
+  cursor: grabbing;
+}
+
+.board__world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 14px;
+  background-color: var(--paper-2);
+  background-image: radial-gradient(circle, rgba(47, 55, 48, 0.13) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform-origin: 0 0;
+}
+/* Every item is a button, so Tab reaches it and Delete works where the eye is. */
+.board__item {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  outline-offset: 8px;
+}
+
+.board__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(29, 27, 22, 0.16);
+  pointer-events: none;
+}
+
+.board__words {
+  display: block;
+  padding: 6px 10px;
+  font-family: var(--serif);
+  line-height: 1.15;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.board__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px rgba(29, 27, 22, 0.12);
+  overflow: hidden;
+}
+
+.board__card strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.board__card span {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+/* The chosen item: a clear frame and four small handles. */
+.board__item[data-selected='true'] {
+  outline: 2px solid var(--moss);
+  border-radius: 12px;
+}
+
+.board__handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--moss);
+  border-radius: 50%;
+  background: var(--paper-2);
+  pointer-events: auto;
+}
+
+.board__handle--nw { top: -7px; left: -7px; cursor: nwse-resize; }
+
+.board__handle--ne { top: -7px; right: -7px; cursor: nesw-resize; }
+
+.board__handle--sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
+
+.board__handle--se { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+.board__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.board__empty-note {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.board__empty-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.board__hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+/* The menu for the chosen item: always a row under the surface, so it never
+   covers the thing it acts on. */
+.board__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.board__action--danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
+}
+
+.board__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+/* The editor, as a sheet that rises from the bottom edge. */
+.board-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20, 20, 16, 0.36);
+}
+
+.board-sheet__card {
+  width: 100%;
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 10px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-radius: 22px 22px 0 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 -18px 48px rgba(20, 20, 16, 0.28);
+}
+
+.board-sheet__heading {
+  margin: 8px 0 12px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.board-sheet__label {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.board-sheet__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.board-sheet__textarea {
+  resize: vertical;
+}
+
+.board-sheet__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.board-sheet__chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.board-sheet__chip--bold {
+  font-weight: 700;
+}
+
+.board-sheet__chip[aria-pressed='true'] {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--paper-2);
+}
+
+.board-sheet__color {
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.board-sheet__color[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.board-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.board-sheet__remove {
+  color: var(--danger);
+}
+/* The board in dark mode: the surface is one step lighter than the page, and
+   the dot grid turns to light ink. Text cards stay light paper in both modes,
+   so the words keep the palette's dark colors and stay readable. */
+:root[data-theme='dark'] .board__stage {
+  background-color: var(--paper);
+}
+
+:root[data-theme='dark'] .board__world {
+  background-color: var(--paper-3);
+  background-image: radial-gradient(circle, rgba(244, 237, 221, 0.12) 1px, transparent 1px);
+}
+
+.board__item--text {
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 10px 24px rgba(29, 27, 22, 0.16);
+  overflow: hidden;
+}
+/* A goal card carries the palette's dark words, so its paper stays light in
+   both modes. Without this the card turned dark on a dark page and the words
+   vanished. The small line needs its own ink for the same reason. */
+.board__item--card .board__card {
+  background: #fffdf8;
+}
+
+.board__item--card .board__card span {
+  color: #5d5a4e;
+}
+/* The way out of the editing mode. Always in the top row of the board, tinted
+   with moss so a thumb finds it without reading. */
+
+/* ---------- tavlan på telefon 2026-12-13 ---------- */
+
+.board__tool--done {
+  border-color: color-mix(in oklab, var(--moss) 40%, var(--line));
+  background: color-mix(in oklab, var(--moss) 12%, var(--paper-2));
+  color: var(--moss-deep);
+  font-weight: 600;
+}
+
+.board__tool--done:hover {
+  background: color-mix(in oklab, var(--moss) 20%, var(--paper-2));
+}
+/* Thin, calm lines over the chosen part of the board. They sit inside the
+   board's own world, so they keep their place at every zoom. The layer never
+   takes a tap: a finger on it still pans the surface. */
+
+/* ---------- rutnät på tavlan 2026-12-14 ---------- */
+
+.board__grid {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border: 1.5px solid var(--grid-line-strong);
+  border-radius: 2px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-repeat: repeat;
+}
+/* The chosen grid gets a slightly stronger edge, so the handles belong to
+   something the eye can find. The lines stay thin and the same colour. */
+.board__grid[data-grid-chosen='true'] {
+  border-color: var(--moss);
+}
+/* The grip: a dot in the grid's top corner with a full thumb target around it.
+   It is scaled by the view, so the target stays one thumb size at every zoom.
+   Only a small dot is drawn, so the first frame is never hidden. The size
+   shows when the grid is chosen or the pointer is over the dot. */
+.board__grid-grip {
+  position: absolute;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  transform-origin: 0 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.board__grid-grip:active {
+  cursor: grabbing;
+}
+
+.board__grid-grip-dot {
+  width: 12px;
+  height: 12px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--moss);
+  box-shadow: 0 0 0 2px var(--paper-2);
+  opacity: 0.8;
+}
+
+.board__grid-grip[data-selected='true'] .board__grid-grip-dot {
+  opacity: 1;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 30%, transparent);
+}
+
+.board__grid-grip-label {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 7px;
+  border: 1px solid var(--moss);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.board__grid-grip[data-selected='true'] .board__grid-grip-label,
+.board__grid-grip:hover .board__grid-grip-label,
+.board__grid-grip:focus-visible .board__grid-grip-label {
+  opacity: 1;
+}
+
+:root[data-theme='dark'] .board__grid-grip-label {
+  background: var(--paper);
+}
+/* The handles of a chosen grid. Only the handles take a tap. */
+.board__grid-frame {
+  position: absolute;
+  z-index: 34;
+  pointer-events: none;
+}
+
+.board__grid-note {
+  align-self: center;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+/* The menu at an empty frame. Four 44 px rows, so a thumb finds them. */
+.board__cell-menu {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 220px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 16px 38px rgba(20, 20, 16, 0.24);
+}
+
+.board__cell-action {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.board__cell-action:hover {
+  background: var(--paper-3);
+}
+
+.board__cell-action--quiet {
+  color: var(--ink-soft);
+}
+/* The tool shows that the grid is on: a moss frame and the chosen size. */
+.board__tool--on {
+  border-color: color-mix(in oklab, var(--moss) 46%, var(--line));
+  background: color-mix(in oklab, var(--moss) 14%, var(--paper-2));
+  color: var(--moss-deep);
+}
+
+.board__tool-mark {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.board__tool-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+/* Words in a text card sit in the middle of their box, so a text that fills a
+   frame looks placed rather than dropped in a corner. */
+.board__item--text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* The grid sheet: sizes, quick choices and the part of the board. */
+.board-grid__hint {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.board-grid__label {
+  margin: 12px 0 6px;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.board-grid__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.board-grid__quick-button {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* The nine places: a 3 × 3 pad, so "top right" is found without reading. */
+.board-grid__pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.board-grid__area {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.board-grid__area:hover,
+.board-grid__quick-button:hover,
+.board-grid__remove:hover {
+  background: var(--paper-3);
+}
+
+.board-grid__area:disabled,
+.board-grid__all:disabled {
+  opacity: 0.5;
+}
+
+.board-grid__quick-button[aria-pressed='true'] {
+  border-color: var(--moss);
+  background: var(--moss);
+  color: var(--paper-2);
+}
+
+:root[data-theme='dark'] .board-grid__quick-button[aria-pressed='true'] {
+  color: #17180f;
+}
+/* The chosen place is seen without reading: a moss frame and darker words. */
+.board-grid__area[aria-pressed='true'] {
+  border-color: var(--moss);
+  background: color-mix(in oklab, var(--moss) 16%, var(--paper));
+  color: var(--moss-deep);
+  font-weight: 700;
+}
+
+.board-grid__all {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+}
+
+.board-grid__note {
+  margin: 7px 0 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.board-grid__empty {
+  margin: 0;
+  color: var(--ink-faint);
+}
+/* The grids already on the board, each with its own way out. */
+.board-grid__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-grid__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.board-grid__row-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.board-grid__row-text strong {
+  font-weight: 700;
+}
+
+.board-grid__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 13px;
+}
+
+.board-grid__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+/* Klar closes the sheet, so it needs the same thumb height as the steps. */
+.board-grid__actions .button {
+  min-height: 44px;
+}

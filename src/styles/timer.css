@@ -1,0 +1,241 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Timer ---------- */
+
+/* The heading is the fold control, the way the account row folds its panel.
+   The whole row is a button, so a thumb hits it and Tab reaches it. */
+
+/* ---------- timer ---------- */
+
+.timer__head {
+  align-items: center;
+}
+
+.timer__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.timer__toggle:hover {
+  background: var(--paper-3);
+}
+
+.timer__chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1;
+}
+/* A folded timer is a heading and nothing else, so it takes no bottom room. */
+.timer[data-open='false'] .timer__head {
+  margin-bottom: 0;
+}
+
+.timer__dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 2px auto 18px;
+  width: min(168px, 62%);
+  aspect-ratio: 1;
+}
+
+.timer__ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.timer__track {
+  stroke: var(--line-soft);
+}
+
+.timer__progress {
+  stroke: var(--moss);
+  transition: stroke-dashoffset 240ms linear, stroke 200ms ease;
+}
+
+.timer__readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.timer__digits {
+  font-family: var(--serif);
+  font-size: clamp(34px, 8vw, 42px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.timer__state {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.timer--done .timer__progress {
+  stroke: var(--claude);
+}
+
+.timer--done .timer__digits {
+  color: var(--claude);
+}
+
+.timer--done .timer__state {
+  color: var(--claude);
+}
+
+.timer__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.timer__button {
+  flex: 1;
+  min-width: 0;
+}
+
+.timer__actions--restart {
+  margin-bottom: 10px;
+}
+
+.timer__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.timer__chip {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.timer__chip:hover {
+  border-color: var(--moss);
+  color: var(--ink);
+}
+
+.timer__chip.is-open {
+  border-color: var(--moss);
+  background: var(--moss-wash);
+  color: var(--moss-deep);
+}
+
+.timer__chip--custom {
+  margin-left: auto;
+}
+
+.timer__extra {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.timer__extra-label {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.timer__custom {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timer__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.timer__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.timer__field input {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 9px 10px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 0;
+}
+
+.timer__field input:focus {
+  outline: none;
+  border-color: var(--moss);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 12%, transparent);
+}
+
+.timer__custom-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.timer__hint {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+/* The sound toggle is always visible (it is not a hover-only tool) and gets a
+   full 40 px hit area, which matters on a phone. */
+.timer .icon-button--quiet {
+  opacity: 1;
+  width: 40px;
+  height: 40px;
+  margin: -6px -6px -6px 0;
+  border-radius: 11px;
+}
+
+.timer .icon-button--quiet:hover {
+  background: var(--paper-3);
+}

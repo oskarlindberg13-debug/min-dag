@@ -1,0 +1,1701 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- @media (max-width: 1000px) ---------- */
+
+@media (max-width: 1000px) {
+  /* Two people's events in the same hour need room; on a phone the row height
+     grows so the title stays readable. */
+  /* The day view grows a little on a phone; the week keeps its desktop row
+     height, so the same schedule reads the same on both screens. */
+    .tl[data-mode='day'] {
+      --tl-line: 46px;
+    }
+
+  /* The calendar needs a real half of the page; below 1000 px it would be too
+     narrow to read, so it drops under the list and timer at full width. */
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- @media (max-width: 860px) ---------- */
+
+@media (max-width: 860px) {
+    /* On a phone the list comes first, right under the search field, because it
+       is what the page is for. Then the calendar, then the timer at the bottom,
+       out of the way but still full size. The left column is dissolved so its
+       two panels can be reordered on their own; the desktop columns are untouched. */
+    .left-column {
+      display: contents;
+    }
+
+    /* The small cards (note, habits) come after the list and the
+       calendar on a phone. The list is what the page is opened for; the cards
+       are for reading, not for acting on, so they no longer push the task field
+       down the page. Every shell child needs its own order: one value alone
+       would pull it above everything that kept the default. */
+    /* Phone order 2026-12-13: notes, the list, the calendar, habits, the timer.
+       `.layout` and `.surface-strip` are dissolved into `.shell`, so their panels
+       take a place in the one column. The vision board keeps its own row, and
+       every other child keeps an explicit order: a new child without one jumps
+       to the top of the page. */
+    .shell > .masthead {
+      order: 1;
+    }
+
+    .shell > .layout--board {
+      order: 2;
+    }
+
+    .shell > .layout:not(.layout--board) {
+      display: contents;
+    }
+
+    .shell > .surface-strip {
+      display: contents;
+    }
+
+    .surface--note {
+      order: 2;
+    }
+
+    .tasks {
+      order: 3;
+    }
+
+    .calendar {
+      order: 4;
+    }
+
+    .surface--habits {
+      order: 5;
+    }
+
+    .timer {
+      order: 6;
+    }
+
+    .shell > .sync-tab,
+    .shell > .sync {
+      order: 8;
+    }
+
+    .shell > .foot {
+      order: 9;
+    }
+
+    .surface-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+  /* The install help and the offline line belong with the account row at the
+     bottom of a phone page, not at the top: `.shell` puts its children in an
+     explicit phone order, so a new child without one jumps to the front. */
+    .shell > .install-card {
+      order: 7;
+    }
+
+    .shell > .offline-line {
+      order: 7;
+    }
+}
+
+/* ---------- @media (max-width: 620px) ---------- */
+
+@media (max-width: 620px) {
+  /* The old `.cal__new` size rule (34 px / 5px 9px / 12.5 px) was removed here:
+     `.button` further down always won over it, and on a phone the button is
+     hidden (`.calendar .cal__new { display: none }`). With the media queries
+     moved last it would suddenly win, so it is gone instead. */
+
+  /* A phone keeps the seven columns — a month must stay a month — but the cells
+     get tighter and the day list gets the full width for notes. */
+    /* Three view names plus "Ny händelse" do not fit beside the title on a
+       narrow phone: the tools take their own line instead of running past the
+       panel edge. */
+    .calendar .panel__head {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .calendar .panel__tools {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    /* The month is the busiest surface in the calendar, and a 30 px cell is half
+       a thumb: it was easy to miss the day you meant. The cell holds the day
+       number and up to two event pills, and six weeks still fit above the day
+       list. */
+    .cal__cell {
+      min-height: 58px;
+      padding: 3px 2px 3px;
+      gap: 2px;
+    }
+
+    .cal__number {
+      min-width: 18px;
+      height: 18px;
+      font-size: 11px;
+    }
+
+    .cal__chip {
+      padding: 1px 3px;
+      font-size: 9.5px;
+      line-height: 1.45;
+    }
+
+    /* A phone cell is about 40 px wide. The time would leave no room for the
+       title, and both are listed in the day panel under the grid. */
+    .cal__chip-time {
+      display: none;
+    }
+
+    .cal__chip-more {
+      padding-left: 1px;
+      font-size: 8.5px;
+    }
+
+    /* The calendar's own controls get the same thumb room. The month arrows, the
+       agenda's plus and the row tools were 26 to 30 px. The words stay hidden
+       under 620 px, so the tools grow without making the row wrap. */
+    .calendar .icon-button,
+    .calendar .ta__add,
+    .cal__tool {
+      width: 40px;
+      height: 40px;
+    }
+
+    .cal__tool {
+      padding: 0;
+    }
+
+    .cal__make-task,
+    .cal__today {
+      min-height: 36px;
+    }
+
+    .cal__item {
+      grid-template-columns: 4.6em minmax(0, 1fr) auto;
+      gap: 7px;
+    }
+
+    /* The form: fields that fit a finger, in a layout that does not jump. The
+       day takes the full width, the two times share a row and the repeat choice
+       has its own, so the form keeps its shape while it is filled in. 16 px also
+       stops iOS from zooming in on a focused field and shifting the page. */
+    .cal__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .cal__row .cal__field,
+    .cal__field--time,
+    .cal__field--repeat {
+      flex: initial;
+    }
+
+    .cal__row .cal__field:first-child,
+    .cal__field--repeat {
+      grid-column: 1 / -1;
+    }
+
+    .cal__input {
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    .shell {
+      gap: 16px;
+      /* The phone's last row is the account row: keep it above the home
+         indicator when the app runs from the home screen. */
+      padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .marks__link {
+      max-width: 30ch;
+    }
+
+    .plan__item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 9px;
+    }
+
+    .plan__keep {
+      min-height: 40px;
+    }
+
+    .plan__prompt {
+      min-height: 34px;
+    }
+
+    .masthead__main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 14px;
+      row-gap: 0;
+      align-items: start;
+      gap: 0 14px;
+    }
+
+    .greeting {
+      display: contents;
+    }
+
+    .greeting__title {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: clamp(30px, 8.4vw, 40px);
+      line-height: 1.06;
+    }
+
+    .greeting__note {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 10px;
+    }
+
+    .clock {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      padding: 6px 0 0;
+    }
+
+    .clock__time {
+      font-size: 26px;
+    }
+
+    .claude-button {
+      flex: none;
+      justify-content: center;
+      gap: 7px;
+      min-height: 52px;
+      padding: 0 15px;
+      font-size: 14px;
+    }
+
+    .claude-button__arrow {
+      display: none;
+    }
+
+    .panel {
+      border-radius: 15px;
+    }
+
+    .icon-button--quiet {
+      opacity: 1;
+    }
+
+    /* The repeat arrow's `opacity: 1` for a phone sits further down, after the
+       base rule. A rule here lost to `.repeat__button { opacity: 0 }`, so the
+       arrow was invisible on every phone that did not already repeat. */
+
+    .sync__code {
+      font-size: 20px;
+    }
+
+    .sync__form-actions {
+      justify-content: stretch;
+    }
+
+    .sync__form-actions .button {
+      flex: 1;
+    }
+
+    .sync-tab__state {
+      display: none;
+    }
+
+    .sync-tab__button {
+      padding: 8px 16px;
+    }
+
+  /* The week is dense; on a narrow panel the date column shrinks and the day
+     tag steps aside so the task text keeps the room. */
+    .week-day {
+      grid-template-columns: 44px minmax(0, 1fr);
+      column-gap: 8px;
+      padding: 7px 2px 7px 6px;
+    }
+
+    .week-day__number {
+      font-size: 19px;
+    }
+
+    .day-tag {
+      font-size: 10.5px;
+      padding: 2px 5px;
+      max-width: 62px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .week-task__text {
+      font-size: 14px;
+    }
+
+  /* The repeat arrow sits at the right edge of a task row, so the menu must open
+     leftwards from it. Opening rightwards put a 208 px menu off a 390 px screen.
+     The width cap keeps it inside even on the narrowest phone. */
+    .repeat__pop {
+      right: 0;
+      left: auto;
+      width: 208px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .repeat__option {
+      min-height: 34px;
+    }
+
+  /* Touch comfort: a thumb needs about 44 px, but 24 px is the floor below which
+     a control is genuinely hard to hit. These are the small links and buttons in
+     the sync panel and the timer that were under it on a phone. */
+    .sync .text-button,
+    .sync__leave,
+    .sync .button--ghost,
+    .sync .button--danger,
+    .sync__link,
+    .day-menu__action,
+    .week__arrow {
+      min-height: 32px;
+    }
+
+    .pin-field__toggle {
+      width: 40px;
+      height: 40px;
+    }
+
+    .sync .text-button,
+    .sync__leave {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .sync .button--ghost {
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+  /* A phone has no spare width, so every row of buttons wraps instead of
+     crowding its neighbour. The rows are centred, the gaps are even, and each
+     control is tall enough for a thumb. */
+    .masthead__tools {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .panel__head {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .panel__tools,
+    .calendar .panel__tools {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .calendar .panel__tools {
+      width: 100%;
+    }
+
+    /* Tighter sideways padding lets the three views and "Ny händelse" share
+       one centred row even on a 360 px phone. */
+    .view-switch__option {
+      min-height: 34px;
+      padding-inline: 10px;
+    }
+
+    .cal__new {
+      min-height: 40px;
+    }
+
+    .surface .text-button {
+      min-height: 36px;
+    }
+
+    .cal__actions,
+    .slot-choice__actions,
+    .slot-choice__task,
+    .timer__actions,
+    .timer__custom-actions,
+    .tasks__foot,
+    .template-form__foot {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cal__actions .button,
+    .slot-choice__actions .button,
+    .timer__actions .button,
+    .timer__custom-actions .button {
+      flex: 1 1 130px;
+      min-height: 42px;
+    }
+
+    /* Two-line labels would make the two buttons different heights, so each
+       label stays on one line and the padding gives way instead. */
+    .cal__actions .button {
+      padding-inline: 10px;
+      white-space: nowrap;
+    }
+
+    .cal__actions .cal__delete {
+      flex: 1 1 100%;
+      justify-content: center;
+      margin-right: 0;
+    }
+
+    .timer__presets {
+      justify-content: center;
+    }
+
+    .timer__chip {
+      min-height: 38px;
+    }
+
+    .timer__chip--custom {
+      margin-left: 0;
+    }
+
+    .cal__tool {
+      height: 34px;
+      min-width: 34px;
+      justify-content: center;
+    }
+
+    .week-day__add {
+      width: 32px;
+      height: 32px;
+      opacity: 0.8;
+    }
+
+    .templates__row {
+      justify-content: center;
+      row-gap: 8px;
+    }
+
+    .templates__item {
+      gap: 2px;
+    }
+
+    .templates__chip {
+      min-height: 34px;
+    }
+
+    .templates__remove {
+      width: 30px;
+      height: 30px;
+      margin-left: 0;
+    }
+
+    /* The phone week keeps the desktop's seven columns, its 40 px rows and its
+       time blocks. It is wider than the screen, so the card scrolls sideways. */
+    .tl[data-mode='week'] {
+      --tl-gutter: 2.9em;
+      --tl-line: 40px;
+      min-width: calc(var(--tl-gutter) + var(--tl-days, 7) * 80px);
+    }
+
+    .tl__summary {
+      flex-direction: column;
+      align-items: flex-start;
+      row-gap: 2px;
+    }
+
+    .tl__hint-touch {
+      display: inline;
+    }
+
+    /* The repeat arrow was 26 × 22 px. It now meets the 32 px floor even in the
+       tight task row. */
+    .repeat__button,
+    .repeat--compact .repeat__button {
+      min-width: 32px;
+      min-height: 32px;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+
+    /* A phone in an installed window has a notch and a home indicator. Content
+       stays inside both, and the bottom card never sits under the indicator. */
+    .masthead {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .shell {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* iOS zooms the whole page when a field with text under 16 px is focused.
+       16 px keeps the page still, and the zoom never steals the layout. */
+    .task-add__input,
+    .task__edit,
+    .cal__input,
+    .note__field,
+    .slot-choice__input,
+    .template-form__name,
+    .template-form__items,
+    .sync__code-input {
+      font-size: 16px;
+    }
+
+    /* 44 × 44 px is the smallest box a thumb hits without aiming. */
+    .icon-button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .task__grip {
+      width: 24px;
+    }
+
+    .task__more {
+      opacity: 0.75;
+    }
+
+    .cal__tool,
+    .week-day__add,
+    .templates__remove {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .view-switch__option,
+    .sync-tab__button {
+      min-height: 44px;
+    }
+
+    .time-field__step {
+      width: 44px;
+      min-height: 44px;
+    }
+
+    .templates__chip {
+      min-height: 44px;
+    }
+
+    /* No page-level sideways scroll: the week scrolls inside its own card. */
+    body {
+      overflow-x: hidden;
+    }
+
+    /* The mobile week is a reading surface too: a little more room per day, and
+       a smooth sideways drag with a snap that keeps a day from landing halfway. */
+    .tl__scroll {
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .tl[data-mode='week'] {
+      --tl-days: 7;
+      min-width: calc(var(--tl-gutter) + var(--tl-days) * 84px);
+    }
+
+    .sheet {
+      align-items: center;
+      padding-left: max(12px, env(safe-area-inset-left, 0px));
+      padding-right: max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    .sheet__card {
+      max-height: calc(100dvh - 24px);
+    }
+
+    .drag-ghost {
+      max-width: 200px;
+      font-size: 13.5px;
+    }
+
+    .text-button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* A phone has no hover, so the arrow must be there from the start: this rule
+       has to be after `.repeat__button` in the base rules, or the `opacity: 0`
+       there wins and the repeat arrow never shows. */
+    .repeat__button,
+    .repeat--compact .repeat__button {
+      min-width: 44px;
+      min-height: 44px;
+      opacity: 1;
+    }
+
+    .timer .icon-button {
+      width: 44px;
+      height: 44px;
+    }
+
+    .timer__chip {
+      min-height: 44px;
+    }
+
+    .templates__add {
+      min-height: 44px;
+    }
+
+    .cal__cell {
+      min-height: 60px;
+    }
+
+    .templates__remove {
+      margin-left: 2px;
+    }
+
+    /* The last narrow controls from the browser pass: the view names and the
+       hour buttons. A 44 px hour row also makes the timeline easier to aim at
+       with a thumb. */
+    .view-switch__option {
+      min-width: 44px;
+    }
+
+    .cal__today {
+      min-width: 44px;
+      justify-content: center;
+    }
+
+    .skip-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .tl[data-mode='week'] {
+      --tl-line: 44px;
+    }
+
+    /* The task field's button was still 36 px tall in the phone pass. */
+    .task-add__button {
+      min-height: 44px;
+    }
+
+    /* The note's two small buttons are inside `.surface`, where a more specific
+       rule had kept them at 36 px. */
+    .surface .text-button,
+    .surface__head .text-button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* The last three from the published-page pass: the calendar's main button,
+       the install card's two buttons, and the sign-in button. */
+    .cal__new {
+      min-height: 44px;
+    }
+
+    .install-card__button,
+    .account__signin {
+      min-height: 44px;
+    }
+
+    .install-card__close {
+      width: 44px;
+      height: 44px;
+    }
+
+    /* The scheduling dialog becomes a sheet that rises from the bottom edge,
+       fills the width, and can be pulled down to close. */
+    .sheet {
+      align-items: flex-end;
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+
+    .sheet__card {
+      width: 100%;
+      max-width: none;
+      max-height: 88dvh;
+      border-radius: 22px 22px 0 0;
+      border-bottom: none;
+      padding: 4px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      transition: transform 180ms ease;
+    }
+
+    .sheet__card[data-pulling='true'] {
+      transition: none;
+    }
+
+    .sheet__grip {
+      display: grid;
+      place-items: center;
+      height: 26px;
+      margin: 0 0 2px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .sheet__grip span {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .sheet__actions {
+      position: sticky;
+      bottom: 0;
+      padding-top: 8px;
+      background: var(--paper-2);
+    }
+
+    /* A short event block keeps its real height but answers to a thumb: the
+       button has a hidden box of at least 44 px around the visible block. */
+    .tl__event {
+      position: relative;
+    }
+
+    .tl__event::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: max(100%, 44px);
+      transform: translateY(-50%);
+      border-radius: 6px;
+    }
+
+    /* A little more room per day, so a title has two readable lines. */
+    .tl[data-mode='week'] {
+      --tl-days: 7;
+      min-width: calc(var(--tl-gutter) + var(--tl-days) * 92px);
+    }
+
+    /* The half hour is a quiet dot line, so the eye can stop between two hours. */
+    .tl__slot {
+      background-image: linear-gradient(
+        to bottom,
+        transparent calc(50% - 1px),
+        color-mix(in oklab, var(--line) 55%, transparent) calc(50% - 1px),
+        color-mix(in oklab, var(--line) 55%, transparent) 50%,
+        transparent 50%
+      );
+    }
+
+    .tl__slot[data-today='true'] {
+      background-color: color-mix(in oklab, var(--moss) 5%, transparent);
+    }
+
+    .tl__row {
+      box-shadow: inset 0 -1px 0 var(--line);
+    }
+
+    /* Times and counts line up from row to row. */
+    .cal__time,
+    .cal__count,
+    .habits__streak,
+    .progress__stats,
+    .cal__day-load,
+    .tasks__later {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal__time {
+      min-width: 5.4em;
+    }
+
+    .cal__item {
+      align-items: flex-start;
+      row-gap: 2px;
+    }
+
+    .cal__title,
+    .cal__note {
+      overflow-wrap: anywhere;
+    }
+
+    .panel__meta,
+    .cal__count,
+    .cal__day-load,
+    .tl__summary {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* Reading width on a phone: a quiet line never runs the full width of a
+       wide phone in one unbroken go. */
+    .panel__meta,
+    .tasks__later,
+    .empty__text {
+      max-width: 46ch;
+    }
+
+    /* The event editor is reached from the bottom bar, so keep it clear of the
+       dock when it scrolls into view. */
+    .cal__edit {
+      scroll-margin-bottom: 110px;
+    }
+
+    /* No bounce, and no sideways scroll anywhere on the page. */
+    .tl__scroll {
+      overscroll-behavior-x: contain;
+    }
+
+    html,
+    body {
+      overscroll-behavior-x: none;
+    }
+
+    .board__stage {
+      min-height: 260px;
+    }
+
+    .board__tool,
+    .board__action,
+    .board__zoom {
+      min-height: 44px;
+    }
+
+    /* Five tools and the grid's size must share one row on a 390 px phone. The
+       buttons keep their 44 px height and only lose a little padding and text
+       size, so Klar stays small at the end of the row. */
+    .board__tool {
+      flex: 0 1 auto;
+      gap: 5px;
+      padding: 8px 9px;
+      font-size: 12px;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .board__tool svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* The glyph before "Rutnät" goes on the phone: with the size chip beside the
+       word, the row would push Klar past the edge. The chip says the same. */
+    .board__tool--grid .board__tool-mark {
+      display: none;
+    }
+
+    .board__tool-count {
+      padding: 1px 5px;
+      font-size: 10px;
+    }
+
+    /* The phone dock already offers "Ny händelse", so the panel's own button
+       would sit right above it. One button, one place. */
+    .calendar .cal__new {
+      display: none;
+    }
+
+    .board__stage {
+      border-radius: 14px;
+    }
+
+    /* The phone board is 800 × 1200 board pixels and is always shown whole, so
+       the surface takes that shape instead of a wide strip. Nothing is hidden
+       sideways and there is nothing to pan to. */
+    .board {
+      --board-phone-ratio: 2 / 3;
+    }
+
+    .board__stage {
+      flex: 0 0 auto;
+      min-height: 0;
+      height: auto;
+      aspect-ratio: var(--board-phone-ratio);
+    }
+
+    /* The board cannot be zoomed on a phone, so only Passa is left. */
+    .board__zoom:not(.board__zoom--text) {
+      display: none;
+    }
+
+    body:has(.board-sheet) .dock {
+      display: none;
+    }
+
+    /* One thing per row, with air between the rows, and the save at the bottom. */
+    .sheet .cal__form {
+      gap: 14px;
+    }
+
+    .sheet .cal__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .sheet .cal__actions {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sheet .cal__actions .cal__delete {
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-right: 0;
+    }
+
+    /* Avbryt is the quiet way out: words, not a second button. */
+    .sheet .cal__actions .cal__cancel {
+      border-color: transparent;
+      background: transparent;
+      padding: 0 8px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .sheet .cal__actions .button--primary {
+      min-height: 48px;
+      font-size: 15px;
+    }
+
+    /* The fold control is a full thumb target, and the +/− sits in a circle big
+       enough to see. The heading keeps its own line height. */
+    .timer__toggle {
+      min-height: 44px;
+      margin: 0 -8px;
+      padding: 0 8px;
+    }
+
+    .timer__chevron {
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+    }
+}
+
+/* ---------- kalenderns verktygsrad 2026-12-14 ---------- */
+
+/* Två rader, inte tre: vynamnen sitter bredvid rubriken och pilarna delar rad
+   med Idag. Båda raderna är mätta så att de ryms på en 390 px telefon utan
+   radbrytning; blir det trängre än så kortas datumet i stället för att raden
+   bryts. */
+
+@media (max-width: 620px) {
+    .calendar .panel__head {
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Omkopplaren får plats bredvid ordet Kalender. På en 320 px telefon
+       bryts raden, och då håller margin-left: auto omkopplaren mot högerkanten
+       i stället för att lämna den hängande till vänster. */
+    .calendar .panel__tools {
+      width: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    .cal__bar {
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .cal__bar .icon-button {
+      width: 36px;
+      height: 36px;
+    }
+
+    .cal__month {
+      font-size: 16px;
+    }
+
+    .cal__today {
+      min-width: 44px;
+      min-height: 36px;
+      justify-content: center;
+      padding-inline: 10px;
+    }
+
+    .cal__today:disabled {
+      opacity: 0.55;
+    }
+}
+
+/* ---------- uppgiftsraden: kompakt kort på smala skärmar 2026-12-15 ---------- */
+
+@media (max-width: 420px) {
+  .task__content {
+    gap: 10px;
+    padding: 12px 6px 12px 12px;
+  }
+
+  .task__grip {
+    width: 20px;
+  }
+
+  .task__row-action {
+    padding: 0 10px;
+  }
+}
+
+/* On a 320 px phone the title needs the whole first line, so the action and
+   the More button wrap to a second line, right-aligned — the reference grid
+   wraps the same way when the row runs out of width. */
+@media (max-width: 350px) {
+  .task__content {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .task__body {
+    flex: 1 1 90px;
+  }
+
+  .task__actions {
+    margin-left: auto;
+  }
+}
+
+/* ---------- @media (max-width: 400px) ---------- */
+
+@media (max-width: 400px) {
+    .greeting__title {
+      font-size: 34px;
+    }
+
+    .clock__time {
+      font-size: 22px;
+    }
+
+    .claude-button {
+      padding: 0 12px;
+    }
+
+}
+
+/* ---------- @media (max-width: 374px) ---------- */
+
+/* Seven 44 px days need 308 px, and a 320 px phone has less than that. Under
+   375 px the week lies in two rows instead, four days and then three, so all
+   seven days are still seen at once without a sideways scroll and every day
+   keeps its full thumb target. */
+@media (max-width: 374px) {
+  /* Four nowrap chips do not fit a 286 px sheet at 320 px. Two rows of two
+     keep every label whole without a sideways scroll inside the sheet. */
+  .sheet__chips {
+    flex-wrap: wrap;
+  }
+
+  .sheet__chip {
+    flex: 1 1 calc(50% - 4px);
+  }
+
+  /* The taller chip grid still fits a 320 x 568 screen with the close button
+     visible when the sheet may use all but one 24 px margin. */
+  .sheet__card {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+/* ---------- @media (min-width: 621px) ---------- */
+
+@media (min-width: 621px) {
+    .cal__tool span {
+      display: inline;
+    }
+
+    .cal__tool {
+      border-color: var(--line-soft);
+      background: var(--paper-2);
+      color: var(--ink-soft);
+    }
+}
+
+/* ---------- @media (min-width: 720px) ---------- */
+
+@media (min-width: 720px) {
+    .board-sheet {
+      align-items: center;
+    }
+
+    .board-sheet__card {
+      max-width: 520px;
+      border-radius: 22px;
+      padding: 18px 22px 22px;
+    }
+
+    .board-sheet .sheet__grip {
+      display: none;
+    }
+
+    .board-grid__actions {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+}
+
+/* ---------- @media (min-width: 900px) ---------- */
+
+@media (min-width: 900px) {
+  /* The tools stay on one line on a wide screen. A second row would push the
+     board down and look broken at 1280 px; the row is far narrower than the
+     page, so it never needs to wrap there. */
+    .board__tools,
+    .board__group {
+      flex-wrap: nowrap;
+    }
+
+    .board__tool,
+    .board__zoom {
+      white-space: nowrap;
+    }
+}
+
+/* ---------- @media (min-width: 1200px) ---------- */
+
+/* At desktop width the habits panel is wide enough for the template's three
+   summary columns: check-ins, habits on target and week completion side by
+   side. Below this the completion bar takes its own row, as on a phone. */
+@media (min-width: 1200px) {
+  .habits__summary {
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
+
+  .habits__stat--progress {
+    grid-column: auto;
+  }
+}
+
+/* ---------- @media (min-width: 1001px) ---------- */
+
+@media (min-width: 1001px) {
+  /* 40/60: enough list to work in, most of the width for the calendar. The same
+     split as a wide screen already uses, just weighted towards the calendar. */
+    .app[data-focus='on'] .layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+}
+
+/* ---------- @media (min-width: 700px) and (max-width: 1000px) ---------- */
+
+/* iPad portrait and small tablets. One column left long empty areas beside
+   every panel, so the panels share two columns here: the list and habits side
+   by side, the timer under habits, and the calendar and the note across the
+   whole width where they are read. Below 700 px and above 1000 px nothing
+   changes. The wrapper rows are dissolved so each panel can take a cell. */
+@media (min-width: 700px) and (max-width: 1000px) {
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .shell > .masthead {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  main.layout:not(.layout--board),
+  .left-column,
+  .surface-strip {
+    display: contents;
+  }
+
+  /* The board keeps the whole width; it is one surface, not a column. Its own
+     rule turns the shell into a flex column, so the stretch has to return
+     here: `align-items: start` above would shrink it to its content. */
+  main.layout--board {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .app[data-view='board'] .shell {
+    align-items: stretch;
+  }
+
+  /* The list is the tall column; habits and the timer stack beside it. */
+  .tasks {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+
+  .surface--habits {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .timer {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  /* The calendar needs a real width to stay a month, so it keeps the whole
+     row. The note is a writing surface and wants the same. */
+  .calendar {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .surface--note {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  /* The small rows under the panels keep the full width. */
+  .shell > .install-card,
+  .shell > .offline-line,
+  .shell > .sync-tab,
+  .shell > .sync,
+  .shell > .foot {
+    grid-column: 1 / -1;
+  }
+
+  .tasks,
+  .calendar,
+  .surface--habits,
+  .surface--note,
+  .timer {
+    min-width: 0;
+  }
+
+  /* The week is seven days wide. In the narrow column it would squeeze each
+     day into a few letters, so it takes the whole row and the two small
+     panels move down under it. `:has()` keeps the day view as it is. */
+  .shell:has(.tasks .week) .tasks {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .shell:has(.tasks .week) .surface--habits {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .shell:has(.tasks .week) .timer {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  /* A half-tablet column is about as wide as a phone. The two rows that are
+     too wide for it use the phone's own compact shapes: the task keeps its
+     text on one line and its tools on the next, and a habit puts its name on
+     the first line and its seven days on the second. The calendar below is
+     full width and keeps the wide layout. */
+  .tasks .panel__head,
+  .tasks .panel__tools {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* The half-tablet column is as narrow as a small phone, so the row uses the
+     same wrapped shape as on a 320 px screen: title and description on the
+     first line, the action and More on the second. */
+  .task__content {
+    flex-wrap: wrap;
+    gap: 10px;
+    row-gap: 8px;
+    padding: 12px 8px 12px 12px;
+  }
+
+  .task__grip {
+    width: 20px;
+  }
+
+  .task__body {
+    flex: 1 1 120px;
+  }
+
+  .task__actions {
+    margin-left: auto;
+  }
+
+  .task__row-action {
+    padding: 0 10px;
+  }
+
+}
+
+/* ---------- @media (hover: none) ---------- */
+
+@media (hover: none) {
+  /* Touch has no hover, so there the tools are always shown, just quieter. */
+    .marks__tools {
+      max-width: 90px;
+      opacity: 0.7;
+    }
+
+    .habits__tool {
+      opacity: 0.7;
+    }
+
+    .cal__tools {
+      opacity: 0.65;
+    }
+
+    /* No hover on touch: the add button must always be visible. */
+    .week-day__add {
+      opacity: 0.75;
+    }
+
+    /* The reference shows More actions on hover. A touch screen has no hover,
+       so the button stays quietly visible there instead. */
+    .task__more {
+      opacity: 0.75;
+    }
+}
+
+/* ---------- @media (prefers-reduced-motion: reduce) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .timer__progress {
+      transition: none;
+    }
+
+    .update-bar {
+      animation: none;
+    }
+
+    .undo-toast {
+      animation: none;
+    }
+
+    .skeleton__row {
+      animation: none;
+    }
+
+    .segmented__thumb,
+    .segmented__thumb-inner,
+    .dock__button,
+    .dock__menu {
+      transition: none;
+      animation: none;
+    }
+
+    .habits__day,
+    .habits__bar-fill,
+    .habits__completion-fill,
+    .habits__swatch-dot {
+      transition: none;
+    }
+
+    .habits__tick,
+    .habits__undo {
+      animation: none;
+    }
+
+    .task__content,
+    .task__panel,
+    .task__swipe-action {
+      transition: none;
+    }
+}
+
+/* ---------- @media (hover: none) and (pointer: coarse) ---------- */
+
+@media (hover: none) and (pointer: coarse) {
+  /* iOS zooms the whole page when a field with text below 16 px gets focus: one
+     tap on the task field and the layout jumps. Touch devices get 16 px in every
+     field, a mouse keeps the tighter sizes above. */
+    .task-add__input,
+    .task__edit,
+    .cal__input,
+    .note__field,
+    .marks__input,
+    .week-day__input,
+    .plan__input,
+    .template-form__name,
+    .template-form__items,
+    .sync__input,
+    .sync__input--pin {
+      font-size: 16px;
+    }
+}
+
+/* ---------- 21st.dev-referensen: sena överstyrningar 2026-12-15 ---------- */
+
+/* Referensens vecka/dag har alltid 72 px höga timmar och 3 rem / 4 rem
+   tidskolumn; gamla telefonregler för 40/44/46 px gäller inte längre. */
+@media (max-width: 1000px) {
+  .tl[data-mode='day'] {
+    --tl-line: 72px;
+  }
+}
+
+@media (min-width: 621px) {
+  .tl {
+    --tl-gutter: 4rem;
+  }
+}
+
+@media (max-width: 620px) {
+  /* Verktygsraden: nya händelsen och Idag är ikonknappar som i referensen,
+     vyn visar sin första bokstav, och titeln får brytas om den inte ryms. */
+  .calendar .cal__new {
+    display: inline-flex;
+  }
+
+  .calendar.panel {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cal__bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .cal__bar-left {
+    gap: 4px;
+  }
+
+  .cal__new-label,
+  .cal__today-label {
+    display: none;
+  }
+
+  .cal__bar .cal__new,
+  .cal__bar .cal__today {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 9px;
+    gap: 0;
+  }
+
+  .cal__bar .icon-button {
+    width: 28px;
+    height: 36px;
+    min-width: 24px;
+  }
+
+  .cal__month {
+    padding-inline: 2px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  .cal__view-trigger {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 7px;
+    gap: 2px;
+  }
+
+  .cal__view-full {
+    display: none;
+  }
+
+  .cal__view-short {
+    display: inline;
+  }
+
+  .cal__view-option {
+    min-height: 44px;
+  }
+
+  /* Månad: smal cell, 22 px dagrunding och 10 px etiketter. Tiden syns även
+     på telefon, som i referensens månadsvy. */
+  .cal__cell {
+    min-height: 0;
+    padding: 4px 2px;
+    gap: 0;
+  }
+
+  .cal__number {
+    min-width: 0;
+    width: 22px;
+    height: 22px;
+    font-size: 12.5px;
+  }
+
+  .cal__chips {
+    min-height: 66px;
+  }
+
+  .cal__chip {
+    padding: 0 3px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  /* 24-hour "09:00" is longer than the reference's "9am". Keep it small and
+     close to the title so a few letters of the title still show on a phone. */
+  .cal__chip-label {
+    gap: 2px;
+  }
+
+  .cal__chip-time {
+    display: inline;
+    font-size: 8px;
+  }
+
+  .cal__more {
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  /* At 320 px the cell is only about 35 px wide; the title says more than the
+     clock there. */
+  @media (max-width: 360px) {
+    .cal__chip-time {
+      display: none;
+    }
+  }
+
+  .cal__more-word {
+    display: none;
+  }
+
+  .cal__pop {
+    padding: 10px;
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+  }
+
+  .cal__pop .cal__chip {
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  /* Formuläret: sista dagen och färgerna får egna rader; färgerna är 44 px
+     träffytor i arket. */
+  .cal__field--endday,
+  .cal__field--color {
+    flex: 1 1 100%;
+  }
+
+  .sheet .cal__color {
+    min-height: 44px;
+  }
+
+  /* Tidslinjen: sju dagar ryms i kortet, ingen sidledes scroll. */
+  .tl[data-mode='week'],
+  .tl[data-mode='day'] {
+    --tl-gutter: 3rem;
+    --tl-line: 72px;
+    min-width: 0;
+  }
+
+  .tl__scroll {
+    scroll-behavior: auto;
+  }
+
+  .tl__dayhead {
+    gap: 2px;
+    padding: 7px 1px;
+    font-size: 11px;
+  }
+
+  .tl__weekday-full {
+    display: none;
+  }
+
+  .tl__weekday-short {
+    display: inline;
+  }
+
+  .tl__tz {
+    font-size: 9px;
+  }
+
+  .tl__gutter--label {
+    padding: 4px 4px 6px 2px;
+    font-size: 9.5px;
+  }
+
+  .tl__hour {
+    font-size: 9.5px;
+  }
+
+  .tl__hour-label {
+    right: 4px;
+    font-size: 9.5px;
+  }
+
+  .tl__slot {
+    background-image: none;
+  }
+
+  .tl__row {
+    box-shadow: inset 0 -1px 0 var(--line-soft);
+  }
+
+  .tl__event {
+    position: static;
+    padding: 3px 4px;
+  }
+
+  .tl__event::after {
+    content: none;
+    display: none;
+  }
+
+  .tl__event[data-layout='inline'] {
+    padding: 0 4px;
+  }
+
+  .tl__event-title {
+    font-size: 10px;
+  }
+
+  .tl__event-time {
+    font-size: 9px;
+  }
+
+  .tl[data-mode='day'] .tl__event-title {
+    font-size: 12px;
+  }
+
+  .tl[data-mode='day'] .tl__event-time {
+    font-size: 10px;
+  }
+}
+
+
+@media (max-width: 360px) {
+  .cal__bar .icon-button {
+    width: 26px;
+  }
+
+  .cal__month {
+    font-size: 12px;
+  }
+}
+
+/* Mellan 1001 och 1160 px ligger kalendern i en smal högerspalt; där räcker
+   inte orden i verktygsraden. Knapparna blir ikonknappar så titeln får plats. */
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .cal__new-label,
+  .cal__today-label {
+    display: none;
+  }
+
+  .cal__bar .cal__new,
+  .cal__bar .cal__today {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    gap: 0;
+  }
+}

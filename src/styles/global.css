@@ -1,0 +1,36 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Small global touches ---------- */
+
+/* ---------- small global touches ---------- */
+
+html {
+  /* The moss tint instead of the grey flash when a link is tapped. */
+  -webkit-tap-highlight-color: color-mix(in oklab, var(--moss) 18%, transparent);
+  /* No rubber-band bounce behind the page. */
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+/* "Rensa klara" asks first: the question replaces the button, so nothing is
+   removed until the user says yes. */
+.tasks__confirm {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.text-button--danger {
+  color: var(--danger);
+}

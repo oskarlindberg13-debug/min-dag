@@ -1,0 +1,232 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Tokens, reset and global rules ---------- */
+
+/* ============================================================
+   Min dag — a quiet, paper-like start page
+   Palette: warm paper, ink, a single moss accent
+   ============================================================ */
+:root {
+  --paper: #f6f1e6;
+  --paper-2: #fffdf8;
+  --paper-3: #efe7d7;
+  --ink: #1d1b16;
+  /* Soft and faint are both dark enough for small text on every paper tone:
+     7.9:1 and 5.6:1 on --paper. The old faint tone was grey enough to look
+     washed out under a lamp. */
+  --ink-soft: #4b4539;
+  --ink-faint: #5d5647;
+  /* Older rules asked for --muted, which was never defined. It is the same
+     colour as faint, so every quiet label now reads the same. */
+  --muted: var(--ink-faint);
+  --line: #d8ceb9;
+  --line-soft: #e6ddca;
+  /* The board's grid lines: visible, but quiet enough to read a picture
+     through them. */
+  --grid-line: rgba(47, 55, 48, 0.22);
+  --grid-line-strong: rgba(47, 55, 48, 0.4);
+  --moss: #3a5735;
+  --moss-deep: #2b4028;
+  --moss-wash: #e6ecdf;
+  /* Pastel tints for events in the calendar, like small sticky notes. Every
+     tint keeps 4.5:1 or more against its own background. */
+  --ev-blue-bg: #dfeaf6;
+  --ev-blue-ink: #234a6b;
+  --ev-rose-bg: #f8e0e6;
+  --ev-rose-ink: #7a2b45;
+  --ev-lilac-bg: #ebe2f6;
+  --ev-lilac-ink: #4f3675;
+  --ev-sand-bg: #f7ecc7;
+  --ev-sand-ink: #6b5210;
+  --ev-sage-bg: #dfeee0;
+  --ev-sage-ink: #2c5a3a;
+  --claude: #b8552f;
+  --danger: #9c3d2a;
+  /* The habit table's five accents, from the 21st.dev template's palette and
+     toned to sit on warm paper. They tint the dot, the target bar and done
+     cells; moss stays for done and progress. */
+  --habit-sky: #3b7ea6;
+  --habit-sky-wash: #e3eff6;
+  --habit-sky-ink: #235a7a;
+  --habit-violet: #7a5bb5;
+  --habit-violet-wash: #ede6f6;
+  --habit-violet-ink: #583a8f;
+  --habit-amber: #b07a1f;
+  --habit-amber-wash: #f7ecd8;
+  --habit-amber-ink: #7a5311;
+  --habit-emerald: #2f7d5b;
+  --habit-emerald-wash: #e0f0e8;
+  --habit-emerald-ink: #1e5a40;
+  --habit-rose: #b0526b;
+  --habit-rose-wash: #f7e3e8;
+  --habit-rose-ink: #853248;
+  /* Solid fills for the swipe actions and the filled row button: red with
+     white text, moss with its own ink so both themes keep contrast. */
+  --danger-solid: #a23c26;
+  --danger-solid-ink: #fffdf8;
+  --moss-ink: #fffdf8;
+  --shadow: 0 1px 2px rgba(46, 39, 24, 0.05), 0 10px 24px -18px rgba(46, 39, 24, 0.26);
+  --shadow-sm: 0 1px 2px rgba(46, 39, 24, 0.08);
+  --radius: 16px;
+  /* The system faces after the web fonts are what the page falls back to when
+     Google Fonts cannot be reached (offline, or a blocked request). Both lists
+     end in a real family, so the layout never waits on a missing font. */
+  --sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
+    'Times New Roman', serif;
+}
+
+:root[data-theme='dark'] {
+  /* Tells the browser this is a dark UI: scrollbars, form controls and the
+     autofill tint follow the theme instead of the system default. */
+  color-scheme: dark;
+  --paper: #171512;
+  --paper-2: #1f1d18;
+  --paper-3: #262319;
+  --ink: #f4eddd;
+  --ink-soft: #cfc6b2;
+  /* 7.4:1 on paper-2 and 6.6:1 on paper-3: quiet, but never hard to read. */
+  --ink-faint: #a79e8b;
+  --muted: var(--ink-faint);
+  --line: #3b372d;
+  --line-soft: #2f2b23;
+  --grid-line: rgba(244, 237, 221, 0.26);
+  --grid-line-strong: rgba(244, 237, 221, 0.46);
+  --moss: #b3d0a4;
+  --moss-deep: #cbe3bc;
+  --moss-wash: #26301f;
+  /* The same five tints, dark enough to sit on the dark paper. */
+  --ev-blue-bg: #26384a;
+  --ev-blue-ink: #bcd8f2;
+  --ev-rose-bg: #432a33;
+  --ev-rose-ink: #f4c2cf;
+  --ev-lilac-bg: #362d47;
+  --ev-lilac-ink: #d9c4f5;
+  --ev-sand-bg: #3e3520;
+  --ev-sand-ink: #f0d98a;
+  --ev-sage-bg: #263a2b;
+  --ev-sage-ink: #b9dfc1;
+  --claude: #e08a5f;
+  --danger: #e0917a;
+  --habit-sky: #7fb8dc;
+  --habit-sky-wash: #21333f;
+  --habit-sky-ink: #a9d3ef;
+  --habit-violet: #bca6e8;
+  --habit-violet-wash: #2c2440;
+  --habit-violet-ink: #d8c7f4;
+  --habit-amber: #e2b566;
+  --habit-amber-wash: #3a2f1d;
+  --habit-amber-ink: #f0cf94;
+  --habit-emerald: #7fc7a5;
+  --habit-emerald-wash: #1f342b;
+  --habit-emerald-ink: #a8dfc4;
+  --habit-rose: #e29aae;
+  --habit-rose-wash: #3a2229;
+  --habit-rose-ink: #f1bcc9;
+  --danger-solid: #9c3d2a;
+  --danger-solid-ink: #fffdf8;
+  --moss-ink: #17180f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -22px rgba(0, 0, 0, 0.9);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  /* The fixed dock sits at the bottom; keyboard focus and scrollIntoView must
+     leave room for it so nothing focused ends up behind the pill. */
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variation-settings: 'opsz' 16;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  /* Removes the double-tap zoom delay on links and buttons, so one tap acts
+     at once on a phone. */
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--moss);
+  color: var(--paper-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+/* A keyboard user lands here first and can jump past the header and the
+   search field. It is invisible until it has focus. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 40;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 140ms ease;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
+  outline-color: var(--paper);
+}
+
+/* ---------- motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

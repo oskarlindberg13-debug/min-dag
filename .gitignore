@@ -1,0 +1,17 @@
+node_modules/
+dist/
+
+# The bundled Worker built for Freebuff Sites
+sites-build/
+
+# Local tool state and logs (never part of the source tree)
+.wrangler/
+.logs/
+.freecode/
+
+# Generated test output and screenshots
+test-results/
+artifacts/
+
+# The uploaded archives the source tree came from
+*.zip

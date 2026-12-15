@@ -1,0 +1,1560 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Calendar, timeline and event form ---------- */
+
+/* The calendar follows the reference component's structure: one toolbar,
+   a Sunday-first month grid with 29 px event pills and "+N fler" popovers,
+   and a 00–24 week/day timeline with 72 px hours and 15-minute slots. The
+   colours, type and paper texture are still Min dag's own. */
+
+/* ---------- toolbar ---------- */
+
+.cal__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.cal__bar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  justify-self: start;
+}
+
+.cal__new {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cal__today {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.cal__today:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.cal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cal__bar .icon-button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-faint);
+}
+
+.cal__bar .icon-button:hover {
+  border-color: var(--line);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.cal__month {
+  margin: 0;
+  padding-inline: 4px;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal__view {
+  position: relative;
+  justify-self: end;
+}
+
+.cal__view-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.cal__view-trigger:hover {
+  background: var(--paper-3);
+}
+
+.cal__view-short {
+  display: none;
+}
+
+.cal__view-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+}
+
+.cal__view-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.cal__view-option:hover,
+.cal__view-option:focus-visible {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.cal__view-option[aria-checked='true'] {
+  background: color-mix(in oklab, var(--moss) 12%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cal__view-option kbd {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.cal__edit-title {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---------- month ---------- */
+
+/* Seven equal columns, a whole number of weeks, Sunday first like the
+   reference. Thin lines split the cells and each cell holds 29 px pills. */
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cal__weekday {
+  display: grid;
+  place-items: center;
+  padding: 7px 2px;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.cal__cell {
+  --cal-pad-x: 2px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 4px var(--cal-pad-x) 4px;
+  background: var(--paper);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  transition: background 130ms ease, box-shadow 130ms ease;
+}
+
+/* One real button covers the whole cell behind the pills: clicking empty
+   space chooses the day and double-clicking starts a new event at 09:00. */
+.cal__cell-select {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cal__cell-select:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: -2px;
+}
+
+.cal__cell:hover {
+  background: var(--paper-2);
+}
+
+.cal__cell[data-selected='true'] {
+  background: var(--moss-wash);
+  box-shadow: inset 0 0 0 1.5px var(--moss);
+}
+
+.cal__cell[data-outside='true'] {
+  background: color-mix(in oklab, var(--paper-2) 62%, var(--paper));
+}
+
+.cal__cell[data-outside='true'] .cal__number {
+  opacity: 0.62;
+}
+
+.cal__cell[data-outside='true'] .cal__chips {
+  opacity: 0.72;
+}
+
+.cal__number {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* Today is a filled 24 px circle, like the reference; the chosen day gets
+   the cell tint and ring so the two signals stay separate. */
+.cal__cell[data-today='true'] .cal__number {
+  background: var(--moss);
+  color: var(--paper-2);
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .cal__cell[data-today='true'] .cal__number {
+  color: #17180f;
+}
+
+.cal__chips {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  min-height: 66px;
+  margin-top: 4px;
+  pointer-events: none;
+}
+
+.cal__chips > * {
+  pointer-events: auto;
+}
+
+/* The five tints, shared by month pills, timeline blocks and the colour
+   picker, so one event looks the same in every view. */
+.cal__chip[data-tint='0'],
+.tl__event[data-tint='0'],
+.cal__color[data-tint='0'] {
+  --ev-bg: var(--ev-blue-bg);
+  --ev-ink: var(--ev-blue-ink);
+}
+
+.cal__chip[data-tint='1'],
+.tl__event[data-tint='1'],
+.cal__color[data-tint='1'] {
+  --ev-bg: var(--ev-rose-bg);
+  --ev-ink: var(--ev-rose-ink);
+}
+
+.cal__chip[data-tint='2'],
+.tl__event[data-tint='2'],
+.cal__color[data-tint='2'] {
+  --ev-bg: var(--ev-lilac-bg);
+  --ev-ink: var(--ev-lilac-ink);
+}
+
+.cal__chip[data-tint='3'],
+.tl__event[data-tint='3'],
+.cal__color[data-tint='3'] {
+  --ev-bg: var(--ev-sand-bg);
+  --ev-ink: var(--ev-sand-ink);
+}
+
+.cal__chip[data-tint='4'],
+.tl__event[data-tint='4'],
+.cal__color[data-tint='4'] {
+  --ev-bg: var(--ev-sage-bg);
+  --ev-ink: var(--ev-sage-ink);
+}
+
+/* A month pill: 29 px high, 10 px on a phone and 12 px from 621 px, with
+   the time before the title in normal weight. Multi-day events lose their
+   inner corners and bleed into the next cell. */
+.cal__chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: 29px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ev-bg, var(--moss-wash));
+  color: var(--ev-ink, var(--ink));
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background 120ms ease;
+}
+
+.cal__chip:hover {
+  background: color-mix(in oklab, var(--ev-bg, var(--moss-wash)) 84%, var(--ev-ink, var(--ink)));
+}
+
+.cal__chip[data-past='true'] .cal__chip-label {
+  text-decoration: line-through;
+}
+
+.cal__chip[data-first='false'] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.cal__chip[data-last='false'] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.cal__chip[data-bleed='true'] {
+  overflow: visible;
+}
+
+.cal__chip[data-bleed='true']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: calc(var(--cal-pad-x, 2px) * 2 + 1px);
+  background: var(--ev-bg, var(--moss-wash));
+  pointer-events: none;
+}
+
+.cal__chip-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cal__chip-time {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 400;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal__chip-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal__more {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 100%;
+  height: 29px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 10px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.cal__more:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+/* The "+N fler" popover: a floating card listing every event on that day,
+   so nothing is ever hidden behind the count. */
+.cal__pop {
+  position: fixed;
+  z-index: 120;
+  max-width: calc(100vw - 16px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+}
+
+.cal__pop-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.cal__pop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cal__pop-event {
+  width: 100%;
+}
+
+@media (min-width: 621px) {
+  .cal__weekday {
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+
+  .cal__cell {
+    --cal-pad-x: 4px;
+  }
+
+  .cal__chips {
+    min-height: 99px;
+  }
+
+  .cal__chip {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .cal__chip-time {
+    font-size: 11px;
+  }
+
+  .cal__more {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cal__chips {
+    min-height: 132px;
+  }
+}
+
+/* ---------- the chosen day under the grid ---------- */
+
+.cal__day {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cal__day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cal__day-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cal__count {
+  flex: none;
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The "Nu" line: the event running now, what comes next and what is left of
+   the day. One quiet line above the views, so no view can hide it. */
+.cal__now {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.cal__now-dot {
+  flex: none;
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--moss);
+}
+
+.cal__day-load {
+  margin: -2px 0 8px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.cal__day-tasks {
+  margin: -2px 0 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* One event can become one task. It is a text link, not another icon, so it
+   stays visible on a phone where hover is not available. */
+.cal__make-task {
+  justify-self: start;
+  min-height: 24px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--ink-faint) 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.cal__make-task:hover {
+  color: var(--moss);
+}
+
+.cal__make-task:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--moss-deep);
+}
+
+.cal__make-task:disabled,
+.cal__make-task[aria-disabled='true'] {
+  color: var(--moss);
+  text-decoration: none;
+  cursor: default;
+}
+
+.cal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal__item {
+  display: grid;
+  grid-template-columns: 4.9em minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+
+.cal__item:hover {
+  border-color: var(--line);
+}
+
+.cal__time {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.cal__time-end {
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.cal__time[data-whole='true'] {
+  color: var(--moss-deep);
+}
+
+.cal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cal__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cal__repeat {
+  font-size: 11px;
+  color: var(--moss-deep);
+}
+
+.cal__note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+  overflow-wrap: anywhere;
+}
+
+.cal__tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 130ms ease;
+}
+
+.cal__item:hover .cal__tools,
+.cal__item:focus-within .cal__tools,
+.cal__item .cal__tools:focus-within {
+  opacity: 1;
+}
+
+.cal__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 26px;
+  padding: 3px 5px;
+  border-radius: 7px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.cal__tool span {
+  display: none;
+}
+
+.cal__tool:hover {
+  background: color-mix(in oklab, var(--moss) 16%, transparent);
+  color: var(--ink);
+}
+
+.cal__tool--remove:hover {
+  background: color-mix(in oklab, #a3442c 16%, transparent);
+  color: #a3442c;
+}
+
+/* ---------- the event form ---------- */
+
+.cal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.cal__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.cal__field--title {
+  flex: 1 1 100%;
+}
+
+.cal__field--time {
+  flex: 0 1 132px;
+}
+
+.cal__field--repeat {
+  flex: 1 1 140px;
+}
+
+.cal__label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cal__input {
+  width: 100%;
+  min-height: 33px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 130ms ease, box-shadow 130ms ease;
+}
+
+.cal__input:focus-visible {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 18%, transparent);
+}
+
+/* A clock field: type the digits, or nudge it a quarter of an hour. */
+.time-field {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.time-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-field__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 33px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.time-field__step:hover:not(:disabled) {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.time-field__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.time-field[data-invalid='true'] .time-field__input {
+  border-color: var(--danger);
+}
+
+/* The five reference colours as a row of chips with a coloured dot. */
+.cal__field--color {
+  flex: 1 1 100%;
+}
+
+.cal__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cal__color {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.cal__color:hover {
+  border-color: var(--ink-faint);
+}
+
+.cal__color[aria-pressed='true'] {
+  border-color: var(--moss);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cal__color-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ev-bg, var(--moss-wash));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ev-ink, var(--ink)) 35%, transparent);
+}
+
+.cal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.cal__delete {
+  margin-right: auto;
+  color: #a3442c;
+  gap: 5px;
+}
+
+.cal__add {
+  margin-top: 8px;
+  gap: 5px;
+}
+
+/* ---------- the week and day timeline ---------- */
+
+.tl {
+  --tl-gutter: 3rem;
+  --tl-line: 72px;
+  --tl-days: 7;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--paper);
+  overflow: clip;
+}
+
+.tl[data-mode='day'] {
+  --tl-days: 1;
+  --tl-line: 72px;
+}
+
+.tl__head,
+.tl__allday,
+.tl__row {
+  display: grid;
+  grid-template-columns: var(--tl-gutter) repeat(var(--tl-days), minmax(0, 1fr));
+}
+
+.tl__head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in oklab, var(--paper-2) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tl__gutter {
+  min-width: 0;
+}
+
+.tl__head .tl__gutter,
+.tl__allday .tl__gutter {
+  background: var(--paper-2);
+}
+
+.tl__tz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tl__gutter--label {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 4px 6px 6px 2px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-faint);
+  text-align: right;
+}
+
+.tl__dayhead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 12px;
+  line-height: 1.2;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.tl__dayhead:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.tl__dayhead[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--moss) 8%, transparent);
+}
+
+.tl__weekday {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl__weekday-short {
+  display: none;
+  text-transform: uppercase;
+}
+
+.tl__daynum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Today's header is bold, not a filled circle, like the reference. */
+.tl__dayhead[data-today='true'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The all-day row only exists when the shown week or day has a whole-day or
+   multi-day event. */
+.tl__allday {
+  border-bottom: 1px solid var(--line-soft);
+  background: color-mix(in oklab, var(--paper-2) 55%, transparent);
+}
+
+.tl__allday-cell {
+  --cal-pad-x: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 37px;
+  padding: 4px;
+  border-left: 1px solid var(--line-soft);
+}
+
+.tl__allday-chip {
+  padding-inline: 4px;
+}
+
+.tl__rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each hour is exactly 72 px tall; the hour line is a shadow, not a border,
+   so blocks and the now line never drift down the grid. */
+.tl__row {
+  height: var(--tl-line);
+  box-shadow: inset 0 -1px 0 var(--line-soft);
+}
+
+.tl__row:last-child {
+  box-shadow: none;
+}
+
+.tl__hour {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--paper);
+  font-size: 10px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hour labels sit on the hour line, like the reference (1 AM, 2 AM …). The
+   midnight row has no label because the day starts at the top edge. */
+.tl__hour-label {
+  position: absolute;
+  top: -7px;
+  right: 8px;
+  padding: 0 2px;
+  background: var(--paper);
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.tl__slot {
+  position: relative;
+  min-width: 0;
+  height: var(--tl-line);
+  border-left: 1px solid var(--line-soft);
+}
+
+.tl__slot[data-today='true'] {
+  background: color-mix(in oklab, var(--moss) 4%, transparent);
+}
+
+/* Four quarter-hour buttons per hour, each 25 % of the 72 px row. */
+.tl__hit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background 120ms ease;
+}
+
+.tl__hit:nth-child(1) {
+  top: 0;
+}
+
+.tl__hit:nth-child(2) {
+  top: 25%;
+}
+
+.tl__hit:nth-child(3) {
+  top: 50%;
+}
+
+.tl__hit:nth-child(4) {
+  top: 75%;
+}
+
+.tl__hit:hover {
+  background: color-mix(in oklab, var(--moss) 8%, transparent);
+}
+
+.tl__hit:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+.tl__hit[data-over='true'],
+.tl__slot[data-over='true'] {
+  background: color-mix(in oklab, var(--moss) 26%, transparent);
+  outline: 2px solid var(--moss);
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+/* Events and tasks, drawn over the whole grid: one lane per day. */
+.tl__spans {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--tl-gutter) repeat(var(--tl-days), minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.tl__lane {
+  position: relative;
+  min-width: 0;
+}
+
+/* Lane 0 is full width; lane n starts at n × 10 % and is 100 − n × 10 %
+   wide, with a higher z-index so later lanes sit on top. */
+.tl__block {
+  position: absolute;
+  top: calc(var(--ev-min) * var(--tl-line) / 60);
+  height: calc(var(--ev-span) * var(--tl-line) / 60);
+  min-height: 18px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.tl__event {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1px;
+  width: 100%;
+  height: 100%;
+  min-height: 18px;
+  padding: 3px 5px;
+  border: none;
+  border-radius: 5px;
+  background: var(--ev-bg, color-mix(in oklab, var(--moss) 13%, var(--paper)));
+  color: var(--ev-ink, var(--ink));
+  text-align: left;
+  overflow: hidden;
+  transition: background 120ms ease;
+}
+
+.tl__event:hover {
+  background: var(--ev-bg, color-mix(in oklab, var(--moss) 22%, var(--paper)));
+}
+
+.tl__event[data-tint] {
+  background: var(--ev-bg);
+  color: var(--ev-ink);
+}
+
+.tl__event[data-tint]:hover {
+  background: color-mix(in oklab, var(--ev-bg) 82%, var(--ev-ink));
+}
+
+.tl__event[data-past='true'] {
+  text-decoration: line-through;
+}
+
+.tl__event-title,
+.tl__event-time {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl__event-title {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.tl__event-time {
+  flex: none;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: 0.72;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under 45 minutes there is room for one line: title then start time. */
+.tl__event[data-layout='inline'] {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.tl__event[data-layout='stack'] {
+  padding: 3px 5px;
+}
+
+/* The day view uses 12 px text even on a phone, like the reference. */
+.tl[data-mode='day'] .tl__event-title {
+  font-size: 12px;
+}
+
+.tl[data-mode='day'] .tl__event-time {
+  font-size: 10px;
+}
+
+@media (min-width: 621px) {
+  .tl__event-title {
+    font-size: 12px;
+  }
+
+  .tl__event-time {
+    font-size: 10px;
+  }
+
+  .tl__event[data-layout='stack'] {
+    padding: 4px 8px;
+  }
+
+  .tl__event[data-layout='inline'] {
+    padding: 0 6px;
+  }
+}
+
+/* A task block is read here and ticked in the list: dashed frame, paper
+   behind, so it stays related to an event but visibly different. */
+.tl__event--task {
+  background: var(--paper-2);
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+}
+
+.tl__event--task:hover {
+  background: var(--paper-3);
+}
+
+.tl__event--task .tl__event-time {
+  color: var(--ink-faint);
+}
+
+:root[data-theme='dark'] .tl__event--task {
+  background: var(--paper-3);
+}
+
+/* The now line sits only inside today's day column (week and day). */
+.tl__now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--now-hours) * var(--tl-line));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.tl__now-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+.tl__now-line {
+  flex: 1;
+  height: 2px;
+  background: var(--moss);
+}
+
+.tl__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl__hint {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+/* The week fits its card on every width; there is no inner sideways scroll. */
+.tl__scroll {
+  overflow: visible;
+  border-radius: 10px;
+}
+
+/* ---------- old timeline helpers kept for compatibility ---------- */
+
+.tl__gutter--label {
+  align-self: stretch;
+}
+
+/* ---------- editor shared by every view ---------- */
+
+.cal__edit {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* A clicked quarter-hour asks two questions in one card: event or task? It
+   sits where the event form opens, under the grid, so nothing is clipped. */
+.slot-choice {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--paper-3) 55%, var(--paper-2));
+}
+
+.slot-choice__when {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.slot-choice__actions,
+.slot-choice__task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.slot-choice__field {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.slot-choice__input {
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+
+.slot-choice__input:focus-visible {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 18%, transparent);
+}
+
+.slot-choice__done {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--moss);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.button--primary {
+  background: var(--moss);
+  color: var(--paper-2);
+}
+
+:root[data-theme='dark'] .button--primary {
+  color: #17180f;
+}
+
+.button--primary:hover {
+  background: var(--moss-deep);
+}
+
+.button--ghost {
+  border-color: var(--line);
+  color: var(--ink-soft);
+  background: var(--paper-2);
+}
+
+.button--ghost:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/* An error is a short, plain sentence in a box, so it is not missed. */
+.field-error {
+  margin: 8px 0 0;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in oklab, var(--danger) 32%, var(--line));
+  border-left: 3px solid var(--danger);
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--danger) 7%, var(--paper-2));
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+.empty--calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 26px 4px;
+}
+
+.empty--calendar .button {
+  margin-top: 8px;
+}
+
+/* The day or quarter-hour that will receive the task. */
+.cal__cell[data-over='true'] {
+  outline: 2px solid var(--moss);
+  outline-offset: -2px;
+  background: color-mix(in oklab, var(--moss) 26%, transparent);
+}
+
+.cal__drop-hint {
+  margin: 0 0 10px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--moss-wash);
+  color: var(--moss-deep);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cal__item--task {
+  background: color-mix(in oklab, var(--moss) 6%, transparent);
+}
+
+.cal__list--tasks {
+  margin-top: 8px;
+}
+
+/* ---------- sheet fields ---------- */
+
+:root[data-theme='dark'] .tl__event:not([data-tint]) {
+  background: color-mix(in oklab, var(--moss) 24%, var(--paper-2));
+  border-left-color: var(--moss);
+}
+
+.sheet .cal__field {
+  flex: 1 1 100%;
+  gap: 5px;
+}
+
+.sheet .cal__input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+
+.sheet .cal__label {
+  font-size: 11.5px;
+}
+
+.sheet__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sheet__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sheet__chip {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.sheet__chip:hover {
+  border-color: var(--moss);
+  color: var(--ink);
+}
+
+.sheet__chip[aria-pressed='true'] {
+  border-color: var(--moss);
+  background: var(--moss);
+  color: var(--paper-2);
+}
+
+:root[data-theme='dark'] .sheet__chip[aria-pressed='true'] {
+  color: #17180f;
+}
+
+.sheet__actions .button--primary {
+  flex: 1 1 180px;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.sheet__actions .text-button {
+  flex: 0 0 auto;
+  align-self: center;
+  min-height: 44px;
+  padding: 0 10px;
+}

@@ -1,0 +1,15 @@
+/* Min dag — entry stylesheet.
+   Base first, then one file per panel, then all media queries grouped per
+   breakpoint in ./styles/responsive.css. */
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/note.css';
+@import './styles/habits.css';
+@import './styles/panels.css';
+@import './styles/tasks.css';
+@import './styles/calendar.css';
+@import './styles/board.css';
+@import './styles/timer.css';
+@import './styles/sync.css';
+@import './styles/global.css';
+@import './styles/responsive.css';

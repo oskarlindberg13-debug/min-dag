@@ -1,0 +1,1484 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Tasks, planner and week view ---------- */
+
+/* ---------- tasks ---------- */
+
+.ring {
+  --p: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  flex: none;
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(closest-side, var(--paper-2) 78%, transparent 79% 100%),
+    conic-gradient(var(--moss) calc(var(--p) * 1turn), var(--line-soft) 0);
+}
+
+.ring span {
+  font-size: 16px;
+  align-self: center;
+}
+
+.ring small {
+  font-size: 10px;
+  color: var(--ink-faint);
+  align-self: center;
+  transform: translateY(1px);
+}
+
+.progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--moss), color-mix(in oklab, var(--moss) 60%, var(--claude)));
+  transform-origin: left center;
+  /* scaleX instead of width: the same bar, without a layout on every frame. */
+  transition: transform 320ms cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.progress__label {
+  margin: 7px 0 0;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+/* Two quiet numbers, not a dashboard: how much is done today and in the week. */
+.progress__stats {
+  margin: 3px 0 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.task-add__input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  padding: 11px 13px;
+  font-size: 15px;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.task-add__input::placeholder {
+  color: var(--ink-faint);
+}
+
+.task-add__input:focus {
+  outline: none;
+  border-color: var(--moss);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 12%, transparent);
+}
+
+.task-add__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 11px;
+  background: var(--moss);
+  color: var(--paper-2);
+  transition: background 150ms ease, transform 120ms ease;
+}
+
+.task-add__button:hover {
+  background: var(--moss-deep);
+}
+
+:root[data-theme='dark'] .task-add__button {
+  color: #17180f;
+}
+
+.task-add__button:active {
+  transform: scale(0.96);
+}
+/* Mallar: small chips under the add field, plus an inline form for a new one. */
+.templates {
+  margin-top: 12px;
+}
+
+.templates__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.templates__item {
+  position: relative;
+  display: inline-flex;
+}
+
+.templates__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.2;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.templates__chip:hover {
+  border-color: var(--moss);
+  background: color-mix(in srgb, var(--moss) 6%, transparent);
+}
+
+.templates__count {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.templates__remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -2px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.templates__remove:hover {
+  color: var(--ink);
+}
+
+.templates__add {
+  padding: 5px 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.templates__add:hover {
+  color: var(--ink);
+}
+
+.template-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--line) 22%, transparent);
+}
+
+.template-form__name,
+.template-form__items {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.template-form__items {
+  resize: vertical;
+  min-height: 66px;
+  line-height: 1.45;
+}
+
+.template-form__name:focus,
+.template-form__items:focus {
+  outline: 2px solid var(--moss);
+  outline-offset: 1px;
+}
+
+.template-form__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.template-form__hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.template-form__save {
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: var(--moss);
+  color: var(--paper-2);
+  font-size: 14px;
+}
+
+.template-form__save:hover {
+  background: var(--moss-deep);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* One row is one outlined card, in the shape of the 21st.dev Item Action
+   List: 1 px border, 8 px radius, 16 px padding, a 32 px icon tile, a title,
+   two lines of description and one 32 px action button. Behind the content
+   sit the Swipe Actions panels inside the same clipped card. */
+.task {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-2);
+  transition: opacity 150ms ease, background 150ms ease;
+}
+
+.task__clip {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.task:hover .repeat__button,
+.task:focus-within .repeat__button,
+.week-task:hover .repeat__button,
+.week-task:focus-within .repeat__button,
+.repeat__button[aria-expanded='true'] {
+  opacity: 1;
+}
+
+.task--dragging {
+  opacity: 0.4;
+}
+
+.task--over {
+  box-shadow: inset 0 2px 0 0 var(--moss);
+}
+
+/* The sliding content. The curve and the 220 ms come from the reference; the
+   transition is off while the finger drags, except for the 160 ms eased jump
+   when a full swipe is armed. */
+.task__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8px 16px 16px;
+  background: var(--paper-2);
+  font-size: 14px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.task__content[data-dragging='true'] {
+  transition: none;
+}
+
+.task__content[data-dragging='true'][data-armed='true'] {
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.task__grip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  min-height: 44px;
+  margin: -12px 0;
+  color: var(--ink-faint);
+  cursor: grab;
+  opacity: 0.7;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.task__grip:hover {
+  color: var(--moss);
+}
+
+.task:active .task__grip {
+  cursor: grabbing;
+}
+
+.task__media {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: flex-start;
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-3);
+  color: var(--ink-soft);
+}
+
+.task__check {
+  position: relative;
+}
+
+/* A 44 × 44 px touch target without making the tile bigger than the
+   reference's 32 px box. */
+.task__check::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 10px;
+}
+
+.task__check-box {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: 4px;
+  background: var(--paper-2);
+  color: var(--moss-ink);
+  transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.task__check:hover .task__check-box {
+  border-color: var(--moss);
+}
+
+.task__check[aria-checked='true'] .task__check-box {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--moss-ink);
+}
+
+.task__check:active .task__check-box {
+  transform: scale(0.9);
+}
+
+.task__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.task__text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.375;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transition: color 160ms ease;
+}
+
+.task--done .task__text {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--ink-faint) 60%, transparent);
+}
+
+.task__desc {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.task__edit {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--moss);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 14px;
+}
+
+/* The one action on the row: 32 px high, 12 px text, 6 px radius, a small
+   shadow, filled for the main action and outlined for the other, as in the
+   reference. */
+.task__row-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.task__row-action::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.task__row-action--primary {
+  background: var(--moss);
+  color: var(--moss-ink);
+}
+
+.task__row-action--primary:hover {
+  background: color-mix(in oklab, var(--moss) 90%, var(--paper-2));
+}
+
+.task__row-action--outline {
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.task__row-action--outline:hover {
+  background: var(--paper-3);
+}
+
+.task__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The More actions button is 32 px, quiet until the row is hovered, focused
+   or its menu is open, as in the reference. On touch it stays visible. */
+.task__more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--ink-faint);
+  opacity: 0;
+  transition: opacity 150ms ease, background 130ms ease, color 130ms ease;
+}
+
+.task__more:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.task:hover .task__more,
+.task:focus-within .task__more,
+.task__more:focus-visible,
+.task__more[aria-expanded='true'] {
+  opacity: 1;
+}
+
+/* The action panels behind the row. Each action is 76 px wide and shares the
+   spare width when a full swipe grows the edge action. */
+.task__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  overflow: hidden;
+  transition: width 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.task__panel--leading {
+  left: 0;
+}
+
+.task__panel--trailing {
+  right: 0;
+}
+
+.task__swipe-action {
+  display: flex;
+  flex-basis: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.33;
+  white-space: nowrap;
+  transition: flex-grow 150ms;
+}
+
+.task__swipe-action--edge:not(.task__swipe-action--leading) {
+  align-items: flex-end;
+  padding-right: 20px;
+}
+
+.task__panel--leading .task__swipe-action--edge {
+  align-items: flex-start;
+  padding-left: 20px;
+}
+
+.task__swipe-action:focus-visible {
+  outline-offset: -3px;
+}
+
+.task__swipe-action--neutral {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.task__swipe-action--primary {
+  background: var(--moss);
+  color: var(--moss-ink);
+}
+
+.task__swipe-action--destructive {
+  background: var(--danger-solid);
+  color: var(--danger-solid-ink);
+}
+
+.task__swipe-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.task__swipe-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.task__swipe-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The menu opens in a portal under the More button, right-aligned to it. */
+.task-menu {
+  position: fixed;
+  z-index: 65;
+  display: grid;
+  gap: 2px;
+  min-width: 160px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.task-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 120ms ease;
+}
+
+.task-menu__item:hover,
+.task-menu__item:focus-visible {
+  background: var(--paper-3);
+}
+
+.task-menu__item:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.task-menu__item--danger {
+  color: var(--danger);
+}
+
+.task-menu__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.task-menu__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The status line under the list: one message and Undo, as in the reference. */
+.task-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 200px;
+  gap: 12px;
+  min-width: 0;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.task-status__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-faint);
+}
+
+.task-status .undo__button {
+  flex: none;
+}
+
+/* The four repeat choices live in the shared sheet. */
+.task-repeat {
+  display: grid;
+  gap: 12px;
+}
+
+.task-repeat__hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.task-repeat__close {
+  justify-self: center;
+  min-height: 44px;
+}
+
+.empty {
+  padding: 18px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--paper-3) 40%, var(--paper-2));
+}
+
+.empty__title {
+  margin: 0 0 5px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.empty__action {
+  margin-top: 12px;
+}
+
+.tasks__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.tasks__tip {
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 6px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.text-button:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink-faint);
+}
+
+.undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  animation: slide-in 200ms ease both;
+}
+
+.undo__button {
+  font-weight: 600;
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- the seven days ---------- */
+
+.week__days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.week-day {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 8px 6px 8px 8px;
+  border-radius: 10px;
+  border-left: 2px solid transparent;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.week-day:hover {
+  background: color-mix(in oklab, var(--paper-3) 45%, transparent);
+}
+
+.week-day--today {
+  background: color-mix(in oklab, var(--moss-wash) 55%, transparent);
+  border-left-color: var(--moss);
+}
+
+.week-day--past .week-day__name,
+.week-day--past .week-day__number {
+  color: var(--ink-faint);
+}
+
+.week-day--over {
+  background: color-mix(in oklab, var(--moss-wash) 80%, transparent);
+  outline: 1px dashed var(--moss);
+  outline-offset: -2px;
+}
+
+.week-day__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.week-day__name {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.week-day__number {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-day--today .week-day__number {
+  color: var(--moss);
+}
+
+.week-day__month {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+.week-day__today {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+.week-day__count {
+  margin-top: 3px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+/* The add button only appears on hover or focus: seven visible buttons would
+   compete with the days themselves. */
+.week-day__add {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--ink-faint);
+  opacity: 0;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.week-day:hover .week-day__add,
+.week-day:focus-within .week-day__add {
+  opacity: 1;
+}
+
+.week-day__add:hover {
+  background: var(--paper-3);
+  color: var(--moss);
+}
+
+.week-day__form {
+  grid-column: 2;
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+
+.week-day__input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--moss);
+  background: var(--paper);
+  font-size: 14px;
+  outline: none;
+}
+
+.week-day__input:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.week-day__submit {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+/* ---------- tasks inside a day ---------- */
+
+.week-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.week-day > .week-tasks {
+  margin-top: 2px;
+}
+
+.week-task {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 2px;
+  border-radius: 7px;
+  min-height: 26px;
+}
+
+.week-task:hover {
+  background: color-mix(in oklab, var(--paper-2) 70%, transparent);
+}
+
+.week-task__grip {
+  display: grid;
+  place-items: center;
+  color: var(--ink-faint);
+  opacity: 0.35;
+  cursor: grab;
+  flex: none;
+  touch-action: none;
+}
+
+.week-task__grip:hover {
+  opacity: 0.8;
+}
+
+.week-task__text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.3;
+  word-break: break-word;
+  color: var(--ink);
+}
+
+.week-task--done .week-task__text {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--ink-faint) 60%, transparent);
+}
+
+.week-task__remove {
+  flex: none;
+}
+
+/* ---------- repeating tasks ---------- */
+
+.repeat {
+  position: relative;
+  flex: none;
+}
+/* The arrow alone is quiet until the task repeats, then it carries a word so
+   the routine is visible without opening anything. It stays visible on a
+   phone, where there is no hover to reveal it. */
+.repeat__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease,
+    border-color 140ms ease;
+}
+
+.repeat__button:hover,
+.repeat__button[aria-expanded='true'] {
+  color: var(--ink-soft);
+  background: var(--paper-3);
+  border-color: var(--line);
+}
+
+.repeat--on .repeat__button {
+  opacity: 1;
+  color: var(--moss);
+  background: var(--moss-wash);
+  border-color: color-mix(in oklab, var(--moss) 24%, transparent);
+}
+
+.repeat--on .repeat__button:hover,
+.repeat--on .repeat__button[aria-expanded='true'] {
+  color: var(--moss-deep, var(--moss));
+  background: color-mix(in oklab, var(--moss) 16%, var(--paper-2));
+}
+
+.repeat--on .repeat__label {
+  font-variant-numeric: tabular-nums;
+}
+
+.repeat__pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 32;
+  width: 208px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  box-shadow: 0 8px 26px -10px rgba(40, 33, 20, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  animation: pop-in 130ms ease both;
+}
+
+.repeat__option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.repeat__option:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.repeat__option[aria-pressed='true'] {
+  color: var(--moss-deep, var(--moss));
+  background: var(--moss-wash);
+  font-weight: 600;
+}
+
+.repeat__hint {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  text-transform: lowercase;
+}
+/* The week row is tighter: no room for a word next to the arrow, and the menu
+   opens to the right of the narrow column. */
+.repeat--compact .repeat__button {
+  padding: 2px;
+  gap: 0;
+}
+
+.repeat--compact .repeat__pop {
+  right: auto;
+  left: 0;
+}
+
+/* ---------- the day tag and its menu ---------- */
+
+.day-menu {
+  position: relative;
+  flex: none;
+}
+
+.day-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.day-tag:hover,
+.day-tag[aria-expanded='true'] {
+  background: var(--paper-3);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.day-menu__pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: 216px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  box-shadow: 0 8px 26px -10px rgba(40, 33, 20, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: pop-in 130ms ease both;
+}
+
+.day-menu__quick {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.day-menu__quick-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.day-menu__quick-option span {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.day-menu__quick-option:hover {
+  background: var(--paper-3);
+}
+
+.day-menu__quick-option[aria-pressed='true'] {
+  background: var(--moss-wash);
+  color: var(--moss-deep);
+}
+
+:root[data-theme='dark'] .day-menu__quick-option[aria-pressed='true'] {
+  color: var(--moss-deep);
+}
+
+.day-menu__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.day-menu__field input {
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13px;
+  color: var(--ink);
+  width: 100%;
+}
+
+.day-menu__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.day-menu__action {
+  flex: 1;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--moss);
+  color: var(--paper-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+:root[data-theme='dark'] .day-menu__action {
+  color: #17180f;
+}
+
+.day-menu__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.day-menu__action--quiet {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.day-menu__action--quiet:hover {
+  background: var(--paper-3);
+}
+
+/* ---------- earlier / later / undated ---------- */
+
+.week__side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.week__group {
+  padding: 10px 10px 8px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--paper-3) 38%, transparent);
+  border: 1px solid var(--line-soft);
+}
+
+.week__group--earlier {
+  border-left: 2px solid var(--claude);
+  background: color-mix(in oklab, var(--claude) 5%, transparent);
+}
+
+.week__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.week__group-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.week__count {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.week__group-note {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-faint);
+  max-width: 44ch;
+}
+
+.week__group .week-tasks {
+  grid-column: auto;
+}
+
+.week__bulk {
+  margin-top: 6px;
+}
+
+.week__older-done {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.week__hint {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Shown under the day list when work is parked on a later day. Quiet, because
+   it explains an absence rather than asking for anything. */
+.tasks__later {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+/* Shown when the browser refuses clipboard access (a plain http address). */
+.sync__copy-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+/* In dark mode --claude is a light orange, where the near-white label measured
+   2.49:1. Dark ink on that orange gives 6.47:1 and keeps the brand colour. */
+:root[data-theme='dark'] .claude-button {
+  color: #241a12;
+}
+
+:root[data-theme='dark'] .claude-button__arrow {
+  opacity: 0.75;
+}
+/* An installed app draws its own window, so keep content clear of the notch
+   and the home indicator. `env()` is 0 in a normal tab, so nothing moves there. */
+.app {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+/* Focus mode: the list and the calendar side by side, with the same look and
+   the same three views as always. The small surfaces and the
+   timer give way. On a narrow screen they stack, list first. */
+.app[data-focus='on'] .surface-strip,
+.app[data-focus='on'] .timer {
+  display: none;
+}
+
+.app[data-focus='on'] .layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+/* About half the screen for the calendar. The day cells grow with the panel
+   instead of leaving empty paper under the grid, and the day list fills the
+   rest so the panel is not a short card in a tall hole. */
+.app[data-focus='on'] .calendar {
+  display: flex;
+  flex-direction: column;
+  min-height: 52vh;
+}
+
+.app[data-focus='on'] .cal__cell {
+  min-height: clamp(84px, 12vh, 108px);
+}
+
+.app[data-focus='on'] .cal__day {
+  flex: 1;
+}
+/* The picture that follows the finger. It is never a tap target. */
+
+/* ---------- task to calendar, install and phone comfort 2026-12-12 ---------- */
+
+.drag-ghost {
+  position: fixed;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgba(46, 39, 24, 0.5);
+  transform: translate(-50%, -140%);
+  pointer-events: none;
+}
+
+.drag-ghost[data-over='true'] {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--moss) 40%, transparent),
+    0 10px 24px -12px rgba(46, 39, 24, 0.5);
+}
+
+.drag-ghost__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+.drag-ghost__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A quiet placeholder while the account's list is read. It keeps the height of
+   the rows that are coming, so the page does not jump when they arrive. */
+
+/* ---------- phone polish 2026-12-13 ---------- */
+
+.skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.skeleton__row {
+  display: block;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--paper-3) 0%,
+    color-mix(in oklab, var(--paper-3) 55%, var(--paper-2)) 50%,
+    var(--paper-3) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+/* A short empty card inside a small surface: one sentence and one button. */
+.empty--compact {
+  padding: 14px;
+}
+
+.empty--compact .empty__title {
+  font-size: 14.5px;
+}
+
+.empty--compact .empty__text {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.empty--compact .empty__action {
+  min-height: 44px;
+}
+/* A notice that sits at the bottom takes the dock's place instead of stacking
+   on top of it. */
+@supports selector(:has(*)) {
+  body:has(.update-bar) .dock,
+  body:has(.undo-toast) .dock {
+    display: none;
+  }
+}

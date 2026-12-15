@@ -1,0 +1,34 @@
+{
+  "name": "react-website",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "trustedDependencies": [],
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "tsrs --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsrs --noEmit",
+    "test": "bun src/lib/timer.test.ts && bun src/lib/days.test.ts && python3 scripts/merge-test.py && python3 scripts/security-test.py && python3 scripts/payload-test.py",
+    "test:browser": "node scripts/browser-test.mjs",
+    "test:all": "bash scripts/test-all.sh",
+    "worker": "bash scripts/dev-worker.sh start",
+    "test:pwa": "node scripts/pwa-test.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "playwright": "^1.65.2",
+    "tsrs": "0.25.0-ts7.1.0-beta",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "wrangler": "^4.169.1"
+  }
+}

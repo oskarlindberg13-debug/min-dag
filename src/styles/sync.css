@@ -1,0 +1,689 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Account, sync and offline notices ---------- */
+
+/* ---------- sync ---------- */
+
+.sync__badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.sync__lead {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+.sync__lead em {
+  font-style: italic;
+}
+
+.sync__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sync__code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.sync__code {
+  flex: 1;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 22px;
+  letter-spacing: 0.24em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sync__meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  flex: none;
+}
+
+.status-dot--ready {
+  background: var(--moss);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 18%, transparent);
+}
+
+.status-dot--syncing,
+.status-dot--creating,
+.status-dot--joining,
+.status-dot--loading,
+.status-dot--saving {
+  background: var(--claude);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.status-dot--error {
+  background: var(--danger);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.sync__join {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sync__join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sync__input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+  padding: 10px 13px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sync__input:focus {
+  outline: none;
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 12%, transparent);
+}
+
+.sync__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.sync__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.sync__link:hover {
+  color: var(--ink-soft);
+  text-decoration: underline;
+}
+
+/* ---------- sync lock ---------- */
+
+.button--danger {
+  background: var(--danger);
+  color: #fff8f4;
+}
+
+.button--danger:hover {
+  filter: brightness(0.94);
+}
+
+.sync__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.sync__optional {
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.sync__input--pin {
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+/* Password box with a "show code" eye button. */
+.pin-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pin-field__input {
+  width: 100%;
+  /* Room for the eye button so long codes never slide underneath it. */
+  padding-right: 44px;
+}
+
+.pin-field__toggle {
+  position: absolute;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--ink-faint);
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.pin-field__toggle:hover {
+  color: var(--ink);
+  background: var(--paper-3);
+}
+
+.pin-field__toggle:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 1px;
+}
+
+.pin-field__toggle[aria-pressed='true'] {
+  color: var(--moss);
+}
+
+.sync__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.sync__lock {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync__lock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sync__lock-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--moss);
+}
+
+.sync__lock-state--off {
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.sync__pin-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.sync__pin-label {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.sync__pin {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+}
+
+.sync__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.sync__leave {
+  margin-top: 12px;
+  align-self: flex-start;
+}
+
+/* ---------- sync: collapsed row and expanded panel ---------- */
+
+.sync-tab {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.sync-tab__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 13px;
+  box-shadow: 0 1px 2px rgba(46, 39, 24, 0.04);
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.sync-tab__button:hover {
+  border-color: var(--moss);
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+.sync-tab__button:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.sync-tab__label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sync-tab__state {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-faint);
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+}
+/* The account block sits above the sync settings in the same panel: one row at
+   the bottom opens both, and the sync code is no longer the first thing read. */
+.account {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.account__title {
+  margin-bottom: 10px;
+}
+
+.account__lead {
+  max-width: 46ch;
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.account__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account__signin {
+  text-decoration: none;
+}
+/* The old sync code is read once here; the disclosure keeps it out of the way
+   for everyone who never had one. */
+.account__legacy {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.account__legacy > summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.account__legacy[open] > summary {
+  margin-bottom: 8px;
+}
+
+.account__notice {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--moss);
+}
+/* The expanded panel is a normal panel, but it scrolls into view when opened
+   from the bottom so the whole form is visible. */
+.sync--open {
+  /* The panel is the only full-width element outside the grid, so it gets a
+     reading width of its own instead of stretching across the page. */
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  scroll-margin-bottom: 18px;
+  animation: rise 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.sync__close {
+  opacity: 1;
+  width: 32px;
+  height: 32px;
+  margin: -4px -4px -4px 0;
+  border-radius: 10px;
+}
+
+.sync__close:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.sync__code-inline {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.sync__foot-note {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+/* ---------- week view ----------
+
+   The week lives inside the task panel, so it reuses the panel's paper, rules
+   and moss accent. The single deliberate move is the date column: each day
+   gets a narrow left gutter with its weekday and number, and the tasks sit to
+   the right of it, so the eye can run down the dates without reading headings.
+*/
+.view-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--paper-3) 70%, transparent);
+  flex: none;
+}
+
+.view-switch__option {
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.view-switch__option:hover {
+  color: var(--ink-soft);
+}
+
+.view-switch__option[aria-pressed='true'] {
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(46, 39, 24, 0.12);
+}
+
+:root[data-theme='dark'] .view-switch__option[aria-pressed='true'] {
+  background: #333026;
+  box-shadow: none;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fade-in 220ms ease both;
+}
+/* Navigation: the range is the label, the arrows are the controls. */
+.week__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.week__range {
+  flex: 1;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.week__arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.week__arrow:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.week__current {
+  min-width: 74px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  transition: background 140ms ease, opacity 140ms ease;
+}
+
+.week__current:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.week__current:hover {
+  background: var(--paper-3);
+}
+
+.week__now {
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* ---------- offline and app updates ---------- */
+
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+/* Shown only while the browser reports no network. Deliberately quiet: the app
+   still works, so this is information, not an alarm. */
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.offline-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--claude);
+}
+/* A new build is waiting. Fixed to the bottom of the window, because the page
+   is taller than the screen and a notice nobody scrolls to is a notice nobody
+   sees. It never reloads the page by itself. */
+.update-bar {
+  position: fixed;
+  /* Centred with auto margins rather than translateX: the `rise` animation ends
+     on `transform: none` and would otherwise drop the bar to the right. */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border: 1px solid color-mix(in oklab, var(--moss) 28%, var(--line));
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  box-shadow: 0 2px 6px rgba(46, 39, 24, 0.08), 0 18px 40px -20px rgba(46, 39, 24, 0.55);
+  animation: rise 260ms ease both;
+}
+
+.update-bar__apply {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--moss);
+  color: var(--paper-2);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 32px;
+}
+
+.update-bar__apply:hover {
+  background: var(--moss-deep);
+}
+
+.update-bar__dismiss {
+  color: var(--ink-faint);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+  padding: 0 4px;
+}
+
+.update-bar__dismiss:hover {
+  color: var(--ink-soft);
+}
+/* A removed row can be put back for a few seconds. Fixed at the bottom for the
+   same reason as the update bar: the page is taller than the screen. */
+.undo-toast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 8px 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(46, 39, 24, 0.08), 0 18px 40px -20px rgba(46, 39, 24, 0.55);
+  animation: rise 220ms ease both;
+}
+
+.undo-toast__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.undo-toast__button {
+  flex: none;
+  min-height: 32px;
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.undo-toast__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  color: var(--ink-faint);
+}
+
+.undo-toast__close:hover {
+  background: color-mix(in oklab, var(--ink-faint) 14%, transparent);
+  color: var(--ink);
+}

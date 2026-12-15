@@ -1,0 +1,731 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Habits: the weekly table from the 21st.dev template ---------- */
+
+.surface--habits {
+  min-width: 0;
+}
+
+/* The header follows the template: icon badge, title, a short description,
+   the week chip, and the actions (Clear week and our add button) at the top. */
+.habits__head {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.habits__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.habits__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habits__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--moss) 14%, transparent);
+  color: var(--moss);
+}
+
+.habits__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.habits__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-faint);
+}
+
+.habits__week {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.habits__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.habits__add {
+  color: var(--ink-soft);
+}
+
+.habits__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.habits__clear:hover:not(:disabled) {
+  background: var(--paper-3);
+}
+
+.habits__clear:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Summary strip: the template's three numbers, two cells wide on a narrow
+   panel and 1fr / 1fr / 1.2fr once there is room. */
+.habits__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--paper-3) 42%, transparent);
+}
+
+.habits__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.habits__stat-value {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.habits__stat-small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.habits__target-icon {
+  flex: none;
+  color: var(--ink-faint);
+}
+
+.habits__stat-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.habits__stat--progress {
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: 4px;
+}
+
+.habits__completion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--ink-faint);
+}
+
+.habits__completion-pct {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.habits__completion-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+
+.habits__completion-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--moss);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The template's timed undo banner. */
+.habits__undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--paper-3) 55%, transparent);
+  font-size: 12px;
+  color: var(--ink);
+  animation: habit-undo-in 200ms ease both;
+}
+
+.habits__undo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes habit-undo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.habits__undo-btn {
+  flex: none;
+  min-height: 28px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--moss);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.habits__undo-btn:hover,
+.habits__undo-btn:focus-visible {
+  text-decoration: underline;
+}
+
+/* The table keeps the template's 560 px minimum inside its own scroll
+   frame, so the page itself never scrolls sideways. */
+.habits__table-wrap {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.habits__table-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+.habits__table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.habits__table-wrap::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.habits__table {
+  width: 100%;
+  min-width: 560px;
+  padding: 4px 8px;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.habits__th-habit,
+.habits__th-day,
+.habits__th-done {
+  padding: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  vertical-align: bottom;
+}
+
+.habits__th-habit {
+  width: 38%;
+  padding-left: 8px;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.habits__th-day {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.habits__th-day--today {
+  color: var(--moss);
+}
+
+.habits__th-letter {
+  display: block;
+}
+
+.habits__today-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin: 2px auto 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.habits__th-day--today .habits__today-dot {
+  background: var(--moss);
+}
+
+.habits__th-done {
+  padding-right: 8px;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Each row carries its accent; dot, target bar and done cells use it. */
+.habits__row {
+  --habit-accent: var(--moss);
+  --habit-wash: var(--moss-wash);
+  --habit-ink: var(--moss-deep);
+}
+
+.habits__row[data-accent='sky'] {
+  --habit-accent: var(--habit-sky);
+  --habit-wash: var(--habit-sky-wash);
+  --habit-ink: var(--habit-sky-ink);
+}
+
+.habits__row[data-accent='violet'] {
+  --habit-accent: var(--habit-violet);
+  --habit-wash: var(--habit-violet-wash);
+  --habit-ink: var(--habit-violet-ink);
+}
+
+.habits__row[data-accent='amber'] {
+  --habit-accent: var(--habit-amber);
+  --habit-wash: var(--habit-amber-wash);
+  --habit-ink: var(--habit-amber-ink);
+}
+
+.habits__row[data-accent='emerald'] {
+  --habit-accent: var(--habit-emerald);
+  --habit-wash: var(--habit-emerald-wash);
+  --habit-ink: var(--habit-emerald-ink);
+}
+
+.habits__row[data-accent='rose'] {
+  --habit-accent: var(--habit-rose);
+  --habit-wash: var(--habit-rose-wash);
+  --habit-ink: var(--habit-rose-ink);
+}
+
+.habits__habit-cell {
+  padding: 6px 10px;
+  border-radius: 8px 0 0 8px;
+  background: color-mix(in oklab, var(--paper-3) 52%, transparent);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+.habits__name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.habits__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--habit-accent);
+}
+
+.habits__name {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habits__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.habits__bar {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  overflow: hidden;
+}
+
+.habits__bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--habit-accent);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.habits__count {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.habits__streak {
+  margin-left: auto;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habits__cell {
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* The day checkbox is the template's 28 px square. */
+.habits__day {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--habit-ink);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease,
+    transform 120ms ease;
+}
+
+.habits__day:hover {
+  background: var(--paper-3);
+}
+
+.habits__day[data-today='true'] {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--moss) 40%, transparent);
+}
+
+.habits__day[data-done='true'] {
+  border-color: color-mix(in oklab, var(--habit-accent) 40%, transparent);
+  background: var(--habit-wash);
+  color: var(--habit-ink);
+}
+
+.habits__day[data-done='true']:hover {
+  background: color-mix(in oklab, var(--habit-accent) 24%, var(--habit-wash));
+}
+
+.habits__day:active {
+  transform: scale(0.94);
+}
+
+.habits__day:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.habits__tick {
+  animation: habit-tick 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes habit-tick {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.habits__done-cell {
+  padding: 4px 8px 4px 4px;
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in oklab, var(--paper-3) 52%, transparent);
+  text-align: right;
+  vertical-align: middle;
+}
+
+.habits__done-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+}
+
+.habits__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.habits__done--target {
+  color: var(--moss);
+}
+
+.habits__row-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Remove and edit stay visible without hover, quiet but always there. */
+.habits__tool {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--ink-faint);
+  opacity: 0.7;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.habits__tool:hover,
+.habits__tool:focus-visible {
+  opacity: 1;
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.habits__tool--remove:hover,
+.habits__tool--remove:focus-visible {
+  background: color-mix(in oklab, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.habits__hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.habits__empty {
+  margin-top: 12px;
+}
+
+/* Add and edit form, in the app's own field style. */
+.habits__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.habits__form-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.habits__field {
+  min-width: 0;
+}
+
+.habits__form-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 18px;
+}
+
+.habits__target-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.habits__form-label {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.habits__select {
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.habits__palette {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.habits__swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.habits__swatch {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.habits__swatch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.habits__swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--paper-2);
+  box-shadow: 0 0 0 1px var(--line);
+  background: var(--habit-swatch);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.habits__swatch[data-accent='sky'] {
+  --habit-swatch: var(--habit-sky);
+}
+
+.habits__swatch[data-accent='violet'] {
+  --habit-swatch: var(--habit-violet);
+}
+
+.habits__swatch[data-accent='amber'] {
+  --habit-swatch: var(--habit-amber);
+}
+
+.habits__swatch[data-accent='emerald'] {
+  --habit-swatch: var(--habit-emerald);
+}
+
+.habits__swatch[data-accent='rose'] {
+  --habit-swatch: var(--habit-rose);
+}
+
+.habits__swatch input:checked + .habits__swatch-dot {
+  box-shadow: 0 0 0 2px var(--moss);
+  transform: scale(1.08);
+}
+
+.habits__swatch input:focus-visible + .habits__swatch-dot {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+
+.habits__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.habits__form-actions .marks__save {
+  min-height: 36px;
+}

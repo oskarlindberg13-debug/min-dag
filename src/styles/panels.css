@@ -1,0 +1,317 @@
+/* Min dag — split from src/style.css (2026-12-14). */
+
+/* ---------- Shared panel frame (title row, tools) ---------- */
+
+/* The panel opens under the account row, so it is beside where you were
+   in and the list it proposes to change. It is a suggestion card, not a new
+   column, and it closes back to nothing. */
+
+/* ---------- the planner ---------- */
+
+.plan-wrap {
+  animation: rise 240ms ease both;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px, 2.2vw, 22px);
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in oklab, var(--moss) 26%, var(--line));
+  background:
+    linear-gradient(180deg, var(--moss-wash), transparent 58%),
+    var(--paper-2);
+  box-shadow: var(--shadow);
+}
+
+.plan__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.plan__title {
+  margin: 0 0 3px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.plan__note {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+
+.plan__close {
+  flex: none;
+  opacity: 1;
+}
+
+.plan__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plan__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.plan__input {
+  width: 100%;
+  resize: vertical;
+  min-height: 76px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.plan__input:focus-visible {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--moss) 18%, transparent);
+}
+
+.plan__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.plan__prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.plan__prompt {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.plan__prompt:hover {
+  background: var(--paper-3);
+  border-color: var(--moss);
+  color: var(--ink);
+}
+
+.plan__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--paper);
+}
+
+.plan__item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan__item-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.plan__item-why {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.plan__item-day {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-faint);
+}
+
+.plan__keep {
+  flex: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--moss) 34%, var(--line));
+  background: var(--moss-wash);
+  color: var(--moss-deep, var(--moss));
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.plan__keep:hover {
+  background: color-mix(in oklab, var(--moss) 22%, var(--paper-2));
+}
+
+.plan__error {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, #a3442c 30%, var(--line));
+  background: color-mix(in oklab, #a3442c 8%, var(--paper));
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.plan__empty {
+  margin: 0;
+  padding: 12px 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-faint);
+}
+
+.plan__foot {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.plan__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.plan__foot-arrow {
+  opacity: 0.7;
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 2.4vw, 22px);
+  min-width: 0;
+}
+
+.panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.panel__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel__icon {
+  color: var(--moss);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.panel__meta {
+  margin: 5px 0 0;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.panel__tools {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.icon-button:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+/* Row controls are always visible. They used to fade in on hover, so a phone
+   and a first-time visitor could not see that a task can be edited or removed. */
+.icon-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  opacity: 1;
+  color: var(--ink-faint);
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.icon-button--quiet:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.icon-button:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
